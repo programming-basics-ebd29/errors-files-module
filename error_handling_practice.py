@@ -16,6 +16,16 @@ clients_names = [
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
 
+surnames = []
+for client in clients_names:
+    try:
+        surnames.append(client.split()[1])
+    except IndexError:
+        surnames.append("unknown")
+print(surnames)
+
+
+
 # Для Live Coding 2
 departments_sales = {
     "Tech": 150000,
@@ -63,5 +73,19 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+
+for client in complex_data:
+    try:
+        client["client"] = client["client"].split()[1]
+    except IndexError:
+        client["client"] = ("unknown")
+    try:
+        client["amount"] = int(client["amount"])
+    except ValueError:
+        client["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {client["client"]} завершено")
+print(complex_data)
+
 
 # Ваш код для завдань нижче:
