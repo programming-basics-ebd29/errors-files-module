@@ -83,6 +83,8 @@ for client in complex_data:
         client["amount"] = int(client["amount"])
     except ValueError:
         client["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {client["client"]} завершено")
 print(complex_data)
 
 
