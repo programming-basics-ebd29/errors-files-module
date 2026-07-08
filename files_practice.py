@@ -8,4 +8,9 @@ transactions_fail = []
 for transaction in transactions:
     if transaction["status"] == "failed":
         transactions_fail.append(transaction)
-print(transactions_fail)
+
+with open("files/transactions_failed.csv", "w", encoding="utf-8", newline="") as file:
+    columns = list(transactions_fail[0].keys())
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(transactions_fail)
