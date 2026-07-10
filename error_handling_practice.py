@@ -145,6 +145,8 @@ for client in complex_data:
         print(f"skipping {client['client']} because it is broken")
     except Exception as e:
         print(f"unknown error: {e}")
+    finally:
+        print(f"Client {client['client']} processed")
 
 print(simple_data)
 
