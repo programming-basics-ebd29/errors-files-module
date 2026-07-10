@@ -1,3 +1,4 @@
+import json
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
@@ -7,7 +8,14 @@ raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
-
+total=0
+for i in raw_transactions:
+    try:
+        float_i=float(i)
+    except ValueError:
+        pass
+    total+=float_i
+print(f"Total: {total:.2f}")
 # Для Guided Practice 1
 clients_names = [
     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
@@ -15,6 +23,15 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+lastnames = []
+for n in clients_names:
+    try:
+        last_name=n.split()[1]
+        lastnames.append(last_name)
+    except IndexError:
+        pass
+print(lastnames)
+
 
 # Для Live Coding 2
 departments_sales = {
@@ -37,6 +54,15 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+avg_revenue={}
+for r in departments_sales:
+    try:
+        avg=departments_sales[r]/departments_employees[r]
+        avg_revenue[r]=round(avg,2)
+    except ZeroDivisionError:
+        print(f"Department {r} does not have employees.")
+        avg_revenue[r]=0
+print(json.dumps(avg_revenue))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -49,6 +75,13 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+
+for u in ad_campaigns:
+    try:
+        roi_camp=(u["revenue"]-u["cost"])/u["cost"]
+    except ZeroDivisionError:
+        roi_camp=0
+    print(f"{u["campaign"]}: {roi_camp}")
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
@@ -63,5 +96,20 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+for d in complex_data:
+    try:
+        last_name1=d["client"].split()[1]
+    except IndexError:
+        print(f"Client {d['client']} is labubu")
+        d["last_name1"]="Unknown"
+    try:
+        d["amount"]=float(d["amount"])
+    except ValueError:
+        d["amount"] = 0
+        print(f"Client {d['client']} is poor af, he/she only has {d['amount']}")
+    finally:
+        print(f"Опрацювання запису про клієнта {d["client"]} завершено")
+        print("-"*50)
 
-# Ваш код для завдань нижче:
+print(json.dumps(complex_data, indent=3))
+
