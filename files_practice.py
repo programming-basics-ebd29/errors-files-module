@@ -14,9 +14,10 @@ with open ("files/transactions.csv", "r", encoding="utf-8") as file:
             succ.append(row)
         except ValueError:
             continue
-print(succ)
+
 with open ("Output files.st.csv", "w", newline = "") as file:
     writer = csv.DictWriter(file, fieldnames=["id","amount","category","status"])
     writer.writeheader()
     writer.writerows(succ)
     # записує наш файл succ вновий створений файл
+print (f"Total is {suma}")
