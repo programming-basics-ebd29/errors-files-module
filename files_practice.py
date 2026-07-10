@@ -40,5 +40,13 @@ with open("files/users.json", "r", encoding="utf-8", newline = "") as file:
         else:
             user["status"] = "Regular"
 
-with open("files/new_users.json", "w", encoding="utf-8", newline = "") as file:
+with open("output_files/new_users.json", "w", encoding="utf-8", newline = "") as file:
+    json.dump(users, file, indent=4)
+
+
+with open("output_files/new_users.json", "r", encoding="utf-8", newline = "") as file:
+    users = json.load(file)
+    for user in users:
+        user["balance"] += 50
+with open("output_files/new_new_users.json", "w", encoding="utf-8", newline = "") as file:
     json.dump(users, file, indent=4)
