@@ -49,25 +49,40 @@ import json
 #     writer.writerows(failed_transactions)
 
 
-users_new  = []
-with open("files/users.json", "r", encoding="utf-8") as file:
-    users = json.load(file)
+# users_new  = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#
+#     for user in users:
+#         if user["balance"] > 1000:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "VIP"
+#             })
+#         else:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "regular"
+#             })
+#
+#     print(users_new)
+#     with open("files/users_updated.json", "w", encoding="utf-8") as file:
+#         json.dump(users_new, file, indent=4)
 
-    for user in users:
-        if user["balance"] > 1000:
-            users_new.append({
-                "id": user["id"],
-                "balance": user["balance"],
-                "status": "VIP"
-            })
-        else:
-            users_new.append({
-                "id": user["id"],
-                "balance": user["balance"],
-                "status": "regular"
-            })
 
-    print(users_new)
-    with open("files/users_updated.json", "w", encoding="utf-8") as file:
-        json.dump(users_new, file, indent=4)
+
+#
+# with open("files/users_updated.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#
+# for user in users:
+#     user["balance"] += 50
+#
+# with open("files/users_bonus.json", "w", encoding="utf-8") as file:
+#     json.dump(users, file, indent=4)
+#
+# print(users)
+
 
