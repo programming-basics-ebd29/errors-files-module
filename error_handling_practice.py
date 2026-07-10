@@ -67,10 +67,19 @@ complex_data = [
 # Ваш код для завдань нижче:
 total = 0
 
-for t in raw_transactions:
+# for t in raw_transactions:
+#     try:
+#         int_t=float(t)
+#         total+=int_t
+#     except ValueError:
+#         print(f"Encountered invalid transaction")
+# print(total)
+
+last_names=[]
+for n in clients_names:
     try:
-        int_t=float(t)
-        total+=int_t
-    except ValueError:
-        print(f"Encountered invalid transaction")
-print(total)
+        last_name=n.split()[1]
+        last_names.append(last_name)
+    except IndexError:
+        last_names.append("Unknown")
+print(last_names)
