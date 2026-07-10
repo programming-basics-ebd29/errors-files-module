@@ -54,3 +54,16 @@ with open ("files/users.json", "r", encoding="utf-8") as file:
 
 with open ("files/users_updated.json", "w", encoding="utf-8") as file:
     json.dump(users_new, file, indent=4)
+
+users_gift =[]
+with open ("files/users.json", "r", encoding="utf-8") as file:
+    users = json.load(file)
+    for user in users:
+        user["balance"] = user["balance"] + 50
+        users_gift.append({"id" : user["id"],
+            "balance" : user["balance"],
+            "status" : "VIP",
+        })
+with open ("files/users_gift.json", "w", encoding="utf-8") as file:
+    json.dump(users_gift, file, indent=4)
+
