@@ -1,6 +1,8 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+import json
+
 
 # Для Live Coding 1
 raw_transactions = [
@@ -129,22 +131,45 @@ departments_employees = {
     "Customer Support": 5
 }
 
-revenue_avg = {}
+# revenue_avg = {}
+#
+# for r in departments_sales:
+#     try:
+#       avg = departments_sales[r] / departments_employees[r]
+#       revenue_avg[r] = avg
+#     except ZeroDivisionError:
+#       print(f"Error: {r} has no employees")
+#
+#     revenue_avg[r] = 0
+# print(revenue_avg)
 
-for r in departments_sales:
+import json
+
+
+
+ad_campaigns = [
+    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
+    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
+    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
+    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
+    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
+    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
+    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
+    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
+]
+
+import json
+
+
+
+for c in ad_campaigns:
     try:
-      avg = departments_sales[r] / departments_employees[r]
-      revenue_avg[r] = avg
+        roi = (c["revenue"] - c["cost"]) / c["cost"]
     except ZeroDivisionError:
-      print(f"Error: {r} has no employees")
+        roi = 0
 
-    revenue_avg[r] = 0
-print(revenue_avg)
-
-
-
-
-
+    c["roi"] = roi
+print(json.dumps(ad_campaigns, indent=4))
 
 
 
