@@ -37,33 +37,42 @@ import json
 #     writer.writeheader()
 #     writer.writerows(failed_transcations)
 
-users_new = []
-with open("files/users.json", "r", encoding="utf-8") as file:
-    users=json.load(file)
+# users_new = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users=json.load(file)
+#
+#     for user in users:
+#         if user["balance"] > 1000:
+#             users_new.append({
+#                 "id" : user["id"],
+#                 "balance" : user["balance"],
+#                 "status" : "VIP"
+#             })
+#         else:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "regular"
+#             })
+# print(users_new)
+#
+# with open("files/users_updated.json", "w", encoding="utf-8") as file:
+#     json.dump(users_new, file, indent = 4) #що саме дампаємо, куди дампаємо
+#
+#
+# with open("files/users_updated.json", "r", encoding = "utf-8") as file:
+#     users_updated = json.load(file)
+#     for user in users_updated:
+#         user["balance"] += 50
+#
+# with open("files/users_bonus.json", "w", encoding = "utf-8") as file:
+#     json.dump(users_updated, file, indent = 4)
 
-    for user in users:
-        if user["balance"] > 1000:
-            users_new.append({
-                "id" : user["id"],
-                "balance" : user["balance"],
-                "status" : "VIP"
-            })
-        else:
-            users_new.append({
-                "id": user["id"],
-                "balance": user["balance"],
-                "status": "regular"
-            })
-print(users_new)
 
-with open("files/users_updated.json", "w", encoding="utf-8") as file:
-    json.dump(users_new, file, indent = 4) #що саме дампаємо, куди дампаємо
-
-
-with open("files/users_updated.json", "r", encoding = "utf-8") as file:
-    users_updated = json.load(file)
-    for user in users_updated:
-        user["balance"] += 50
-
-with open("files/users_bonus.json", "w", encoding = "utf-8") as file:
-    json.dump(users_updated, file, indent = 4)
+while True:
+    filename = input("Enter the file to search: ")
+    try:
+        with open(f"files/{filename}", "r", encoding="utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("Немає")
