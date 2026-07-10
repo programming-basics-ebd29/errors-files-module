@@ -46,3 +46,9 @@ with open("files/users.json", "r", encoding="utf-8") as file:
 with open("files/new_users", "w", encoding="utf-8") as file:
     json.dump(data, file , indent=4)
 
+with open("files/users.json", "r", encoding="utf-8") as file:
+    users = json.load(file)
+    for u in users:
+        u["balance"] +=50
+with open("output_files/new_new_users.json", "w", encoding="utf-8") as file:
+    json.dump(users, file , indent=4)
