@@ -159,17 +159,56 @@ ad_campaigns = [
 ]
 
 import json
+#
+#
+#
+# for c in ad_campaigns:
+#     try:
+#         roi = (c["revenue"] - c["cost"]) / c["cost"]
+#     except ZeroDivisionError:
+#         roi = 0
+#
+#     c["roi"] = roi
+# print(json.dumps(ad_campaigns, indent=4))
 
 
 
-for c in ad_campaigns:
+complex_data = [
+    {"client": "Alice Smith", "amount": "1200"},
+    {"client": "Bob", "amount": "400"},
+    {"client": "Charlie Brown", "amount": "N/A"},
+    {"client": "Diana Prince", "amount": "5500"},
+    {"client": "Eve", "amount": "Error"},
+    {"client": "Frank Castle", "amount": "800"},
+    {"client": "Grace", "amount": "150.50"},
+    {"client": "Hank Pym", "amount": "-"},
+    {"client": "Ivy", "amount": "3000"},
+    {"client": "Jack Reacher", "amount": "NULL"}
+]
+
+
+
+for d in complex_data:
     try:
-        roi = (c["revenue"] - c["cost"]) / c["cost"]
-    except ZeroDivisionError:
-        roi = 0
+        last_name = d["client"].split()[1]
+        d["last_name"] = last_name
 
-    c["roi"] = roi
-print(json.dumps(ad_campaigns, indent=4))
+    except IndexError:
+            print(f"client {d['client']} has no last name")
+            d["last_name"] = "Unknown"
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has invalid amount")
+        d["amount"] = 0
+
+print(json.dumps(complex_data, indent=4))
+
+
+
+
+
+
 
 
 
