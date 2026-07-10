@@ -65,3 +65,72 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+# a = int(input("Enter the first number: "))
+# b = int(input("Enter the second number: "))
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a/b)
+# except ValueError:
+#     print("Please enter a number")
+# except ZeroDivisionError:
+#     print("Division by zero")
+# finally:
+#     print("thanks for using this program")
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses["Charlie"])
+# except KeyError:
+#     print("undefined")
+# sum = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = int(transaction)
+#         sum+=transaction
+#     except ValueError:
+#         print("Error")
+# print(sum)
+
+# last_names =[]
+# for name in clients_names:
+#     try:
+#         name = name.split()
+#         last_names.append(name[1])
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_sales = departments_sales[key]/departments_employees[key]
+#         department_avg_salary[key] = avg_sales
+#         print(f"average sales in {key}: {avg_sales}")
+#     except ZeroDivisionError:
+#         print(f"average sales in {key}: 0")
+#         department_avg_salary[key] = 0
+# print(department_avg_salary)
+
+# roi_ad = {}
+# for ad in ad_campaigns:
+#     try:
+#         roi =(ad["revenue"]-ad["cost"])/ad["cost"]
+#         roi_ad[ad["campaign"]] = roi
+#     except ZeroDivisionError:
+#         roi = 0
+#         roi_ad[ad["campaign"]] = roi
+# print(roi_ad)
+
+new_data = {}
+for data in complex_data:
+    try:
+        lastname = data["client"].split()
+        amount = float(data["amount"])
+        new_data[f"{lastname[1]}"] = amount
+    except IndexError:
+        print("skip")
+    except ValueError:
+        print("skip")
+    finally:
+        print("Опрацювання запису про клієнта завершено")
+print(new_data)
