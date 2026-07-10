@@ -119,11 +119,29 @@ complex_data = [
 
 
 
-for key  in ad_campaigns:
+# for key  in ad_campaigns:
+#     try:
+#         rev = key["revenue"]
+#         cost = key["cost"]
+#         roi = (rev - cost) / cost
+#         print(f"ROI {key["campaign"]}: {roi}")
+#     except ZeroDivisionError:
+#         print(f"ROI {key["campaign"]}: 0")
+
+
+simple_data = {}
+
+for client in complex_data:
     try:
-        rev = key["revenue"]
-        cost = key["cost"]
-        roi = (rev - cost) / cost
-        print(f"ROI {key["campaign"]}: {roi}")
-    except ZeroDivisionError:
-        print(f"ROI {key["campaign"]}: 0")
+        surname = client["client"].split(" ")[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client['client']}")
+    except ValueError:
+        print("skipping because it broken")
+    except Exception:
+        print("something went wrong")
+    finally:
+        print("Опрацювання запису про клієнта завершено")
+print(simple_data)
