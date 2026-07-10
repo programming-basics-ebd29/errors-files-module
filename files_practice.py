@@ -1,5 +1,6 @@
 import csv
 import json
+from logging import exception
 
 # Ваш код для завдань нижче:
 
@@ -23,33 +24,41 @@ import json
 
 ### Live Coding 2 ###
 
-with open('files/users.json','r')as file:
-    users = json.load(file)
-bob=[]
-for user in users:
-    if user['balance']>1000:
-        user['Status']='VIP'
-    else:
-        user['Status']='Regular'
-    bob.append(user)
-with open('output files/livecoding2.json','w')as file:
-    json.dump(bob,file,indent=4)
+# with open('files/users.json','r')as file:
+#     users = json.load(file)
+# bob=[]
+# for user in users:
+#     if user['balance']>1000:
+#         user['Status']='VIP'
+#     else:
+#         user['Status']='Regular'
+#     bob.append(user)
+# with open('output files/livecoding2.json','w')as file:
+#     json.dump(bob,file,indent=4)
+#
+# with open('output files/livecoding2.json','r')as file:
+#     new_users = json.load(file)
+#
+# ### Guided Practice 2 ###
+#
+# bib=[]
+# for user in new_users:
+#     user['balance']+=50
+#     if user['balance']>1000:
+#         user['Status']='VIP'
+#     bib.append(user)
+#
+# with open('output files/guidedpractice2.json','w')as file:
+#     json.dump(bib,file,indent=4)
 
-with open('output files/livecoding2.json','r')as file:
-    new_users = json.load(file)
-
-### Guided Practice 2 ###
-
-bib=[]
-for user in new_users:
-    user['balance']+=50
-    if user['balance']>1000:
-        user['Status']='VIP'
-    bib.append(user)
-
-with open('output files/guidedpractice2.json','w')as file:
-    json.dump(bib,file,indent=4)
-
+### Live Coding 3 ###
+data=[]
+try:
+    with open('files/secret_data.json','r') as file:
+        data = json.load(file)
+except Exception as e:
+    with open('output files/secret_data.json','w') as file:
+        json.dump(data,file)
 
 
 
