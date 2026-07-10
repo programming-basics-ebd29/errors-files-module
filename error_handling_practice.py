@@ -123,4 +123,10 @@ for d in complex_data:
     except ValueError:
         print(f"Client {d['client']} has bad amount {d['amount']}")
         d["amount"] = 0
+    finally:
+        print(f"Опрацьовано {d['client']}")
+        print("-" * 50)
 print(json.dumps(complex_data, indent=2))
+
+
+
