@@ -65,3 +65,27 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+statuses = {"Alice": "Active", "Bob": "Vacation"}
+try:
+    print(statuses["Charlie"])
+except KeyError:
+    print("Charlie is not in statuses")
+#live coding 1
+total=0
+for t in raw_transactions:
+    try:
+        float_t=float(t)
+        total+=float_t
+    except ValueError:
+        print(f"Encountered an invalid transaction: {t}")
+print(total)
+
+#guided practice 1
+last_names=[]
+for n in clients_names:
+    try:
+        last_names.append(n.split()[1])
+    except IndexError:
+        last_names.append("Unknown")
+print(*last_names)
+
