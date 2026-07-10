@@ -122,6 +122,9 @@ for data in complex_data:
     except ValueError:
         print(f"Amount {data['amount']} has bad amount: {data['amount']}")
         data["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {data['client']} завершено")
+
 print(json.dumps(complex_data, indent=4))
 
 
