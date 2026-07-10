@@ -111,12 +111,26 @@ department_avg_salary = {}
 #         department_avg_salary[key] = 0
 # print(department_avg_salary)
 
-roi_ad = {}
-for ad in ad_campaigns:
+# roi_ad = {}
+# for ad in ad_campaigns:
+#     try:
+#         roi =(ad["revenue"]-ad["cost"])/ad["cost"]
+#         roi_ad[ad["campaign"]] = roi
+#     except ZeroDivisionError:
+#         roi = 0
+#         roi_ad[ad["campaign"]] = roi
+# print(roi_ad)
+
+new_data = {}
+for data in complex_data:
     try:
-        roi =(ad["revenue"]-ad["cost"])/ad["cost"]
-        roi_ad[ad["campaign"]] = roi
-    except ZeroDivisionError:
-        roi = 0
-        roi_ad[ad["campaign"]] = roi
-print(roi_ad)
+        lastname = data["client"].split()
+        amount = float(data["amount"])
+        new_data[f"{lastname[1]}"] = amount
+    except IndexError:
+        print("skip")
+    except ValueError:
+        print("skip")
+    finally:
+        print("Опрацювання запису про клієнта завершено")
+print(new_data)
