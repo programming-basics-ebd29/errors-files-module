@@ -65,3 +65,56 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+total = 0
+for t in raw_transactions:
+    try:
+        int_t = float(t)
+        total += int_t
+    except ValueError:
+        print(f"Encountered an invalid transaction")
+print(total)
+
+
+lastnames = []
+for c in clients_names:
+    try:
+        last_name = c.split()[1]
+        lastnames.append(last_name)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
+
+
+# avg_revenue = {}
+# for d in departments_sales:
+#     try:
+#         avg += departments_sales[d]/departments_employees[d]
+#         avg_revenue[d] = round(avg, 2)
+#     except ZeroDivisionError:
+#         print(f"Department {d} has no employees")
+#         avg_revenue[d] = 0
+
+rois = []
+for i in ad_campaigns:
+    try:
+        roi = (i["revenue"] - i["cost"]) / i["cost"]
+    except ZeroDivisionError:
+        roi = 0
+    rois.append(roi)
+    print(f"{i['campaign']}: {roi}")
+
+
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last_name"] = last_name
+        d["amount"] = float(d["amount"])
+    except IndexError:
+        d["last_name"] = "Unknown"
+    except ValueError:
+        d["amount"] = 0
+    finally:
+        print(f"Опрацьовано клієнта: {d['client']}")
+
+print(complex_data)
+
