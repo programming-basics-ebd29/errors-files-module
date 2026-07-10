@@ -12,7 +12,7 @@ for i in raw_transactions:
     try:
         float_i=float(i)
     except ValueError:
-        print("Error")
+        pass
     total+=float_i
 print(f"Total: {total:.2f}")
 # Для Guided Practice 1
@@ -22,6 +22,15 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+lastnames = []
+for n in clients_names:
+    try:
+        last_name=n.split()[1]
+        lastnames.append(last_name)
+    except IndexError:
+        pass
+print(lastnames)
+
 
 # Для Live Coding 2
 departments_sales = {
