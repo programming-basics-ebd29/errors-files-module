@@ -1,7 +1,7 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
@@ -54,6 +54,15 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+avg_revenue = {}
+for r in departments_sales:
+    try:
+        avg = departments_sales[r] / departments_employees[r]
+        avg_revenue[r] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {r} is empty")
+        avg_revenue[r] = 0
+    print(json.dumps(avg_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -88,4 +97,13 @@ try:
 except KeyError:
     print("Charlie is not in statuses")
 
+revenues = [1000, 2000, "N/A", 3000]
+total = 0
 
+for rev in revenues:
+    try:
+        total += int(rev)
+    except:
+        print("Encountered an invalid revenue")
+
+print("Загальний дохід:", total)
