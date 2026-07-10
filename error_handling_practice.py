@@ -110,12 +110,24 @@ complex_data = [
 # except Exception as e:
 #     print("ERROR:", e)
 
-avg_rev={}
+# avg_rev={}
+#
+# for dep in departments_sales:
+#     try:
+#         avg = departments_sales[dep]/departments_employees[dep]
+#         avg_rev[dep]=round(avg,2)
+#     except ZeroDivisionError:
+#         print(f"Department {dep} does not have eployees")
+# print("Average revenue by department: ",json.dumps(avg_rev,indent=2))
 
-for dep in departments_sales:
+ad_roi={}
+for ad in ad_campaigns:
     try:
-        avg = departments_sales[dep]/departments_employees[dep]
-        avg_rev[dep]=round(avg,2)
+        rev=ad["revenue"]
+        cost=ad["cost"]
+        roi=(rev-cost)/cost
+        ad_roi[ad["campaign"]]=roi
     except ZeroDivisionError:
-        print(f"Department {dep} does not have eployees")
-print("Average revenue by department: ",json.dumps(avg_rev,indent=2))
+        print("Zero costs for the ad", ad)
+print("The ROI for each advertisement:",ad_roi)
+
