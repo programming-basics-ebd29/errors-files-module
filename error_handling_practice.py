@@ -99,7 +99,6 @@ complex_data = [
 for d in complex_data:
     try:
         last_name1=d["client"].split()[1]
-        last_name2=d["client"].split()[2]
     except IndexError:
         print(f"Client {d['client']} is labubu")
         d["last_name1"]="Unknown"
@@ -108,5 +107,9 @@ for d in complex_data:
     except ValueError:
         d["amount"] = 0
         print(f"Client {d['client']} is poor af, he/she only has {d['amount']}")
+    finally:
+        print(f"Опрацювання запису про клієнта {d["client"]} завершено")
+        print("-"*50)
+
 print(json.dumps(complex_data, indent=3))
-# Ваш код для завдань нижче:
+
