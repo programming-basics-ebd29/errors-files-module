@@ -1,5 +1,6 @@
 import csv
 import json
+from dataclasses import dataclass
 
 # Ваш код для завдань нижче:
 #task 1
@@ -31,3 +32,14 @@ with open("output files/failed_t.csv", "w", encoding="utf-8", newline="") as fil
     writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status" ])
     writer.writeheader()
     writer.writerows(failed_transactions)
+
+with open("files/users.json", "r", encoding="utf-8") as file:
+    users = json.load(file)
+    for u in users:
+        if u["balance"] > 1000:
+            u["status"] = "Regular"
+            #u рядок
+print(users)
+with open("output files/new_user.json", "w", encoding="utf-8") as file:
+    json.dump(users, file)
+
