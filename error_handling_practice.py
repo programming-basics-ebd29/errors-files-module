@@ -105,17 +105,33 @@ total = 0
 #         ROI_comp[i["campaign"]]=0
 # print(ROI_comp)
 
+#
+# for d in complex_data:
+#     try:
+#         last_name = d["client"].split()[1]
+#         d["last_name"] = last_name
+#     except IndexError:
+#         print(f"Client {d['client']} no last name")
+#         d["last_name"] = "Unknown"
+#     try:
+#         d["amount"]=float(d["amount"])
+#     except ValueError:
+#         print(f"Client {d['client']} has bad amount {d['amount']}")
+#         d["amount"] = 0
+# print(json.dumps(complex_data, indent=2))
 
-for d in complex_data:
-    try:
-        last_name = d["client"].split()[1]
-        d["last_name"] = last_name
-    except IndexError:
-        print(f"Client {d['client']} no last name")
-        d["last_name"] = "Unknown"
-    try:
-        d["amount"]=float(d["amount"])
-    except ValueError:
-        print(f"Client {d['client']} has bad amount {d['amount']}")
-        d["amount"] = 0
-print(json.dumps(complex_data, indent=2))
+suma=0
+succ=[]
+with open("files/transactions.csv", "r", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        try:
+            suma+=float(row["amount"])
+            succ.append(row)
+        except ValueError:
+            continue
+with open("output files/sf.csv", "w") as file:
+    writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+    writer.writeheader()
+    writer.writerows(succ)
+print(suma)
