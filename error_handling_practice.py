@@ -7,18 +7,18 @@ raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
-total = 0
-for t in raw_transactions:
-    try:
-        int_t = float(t)
-        total += int_t
-    except ValueError:
-        print("хаХАХАХАХАХАХХА німа цифєрок, валюерор бозо")
-numbers = [t for t in raw_transactions if t.isnumeric()]
-for t in numbers:
-    int_t = float(t)
-    total += int_t
-print(total)
+#total = 0
+#for t in raw_transactions:
+ #   try:
+  #      int_t = float(t)
+   #     total += int_t
+    #except ValueError:
+     #   print("хаХАХАХАХАХАХХА німа цифєрок, валюерор бозо")#
+#numbers = [t for t in raw_transactions if t.isnumeric()]
+#for t in numbers:
+#    int_t = float(t)
+#    total += int_t
+#print(f'{total:.2f}')
 
 # Для Guided Practice 1
 clients_names = [
@@ -27,6 +27,15 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+lastnames = []
+for name in clients_names:
+    name.split(' ')
+    try:
+        last_name = name.split(' ')[1]
+        lastnames.append(last_name)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
 
 # Для Live Coding 2
 departments_sales = {
