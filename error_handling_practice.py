@@ -122,60 +122,90 @@ complex_data = [
 #         surnames.append("unknown")
 # print(surnames)
 
-#livecoding2
-departments_sales = {
-    "Tech": 150000,
-    "Marketing": 0,
-    "Sales": 450000,
-    "HR": 0,
-    "Finance": 120000,
-    "Legal": 0,
-    "Operations": 85000,
-    "Customer Support": 25000
-}
-departments_employees = {
-    "Tech": 15,
-    "Marketing": 0,
-    "Sales": 30,
-    "HR": 0,
-    "Finance": 8,
-    "Legal": 0,
-    "Operations": 12,
-    "Customer Support": 5
-}
-department_average_salary = {}
-for key in departments_sales:
-    try:
-        avg_rev = departments_sales[key] / departments_employees[key]
-        department_average_salary[key] = avg_rev
-        print(f"Average in {key} : {avg_rev}")
-    except ZeroDivisionError:
-        print(f"Department {key} does not have employees")
-        department_average_salary[key] = 0
-
-print(department_average_salary)
+# #livecoding2
+# departments_sales = {
+#     "Tech": 150000,
+#     "Marketing": 0,
+#     "Sales": 450000,
+#     "HR": 0,
+#     "Finance": 120000,
+#     "Legal": 0,
+#     "Operations": 85000,
+#     "Customer Support": 25000
+# }
+# departments_employees = {
+#     "Tech": 15,
+#     "Marketing": 0,
+#     "Sales": 30,
+#     "HR": 0,
+#     "Finance": 8,
+#     "Legal": 0,
+#     "Operations": 12,
+#     "Customer Support": 5
+# }
+# department_average_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_average_salary[key] = avg_rev
+#         print(f"Average in {key} : {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} does not have employees")
+#         department_average_salary[key] = 0
+#
+# print(department_average_salary)
 
 #guidedpractise2
 
 
-ad_campaigns = [
-    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
-    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
-    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
-    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
-    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
-    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
-    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
-    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
+# ad_campaigns = [
+#     {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
+#     {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
+#     {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
+#     {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
+#     {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
+#     {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
+#     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
+#     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
+# ]
+# roi = []
+# for key in ad_campaigns:
+#     try:
+#        roi_result = (key["revenue"] - key["cost"]) / key["cost"]
+#     except ZeroDivisionError:
+#         roi_result = 0
+#     roi.append(roi_result)
+#     print(f"{key['campaign']}: ROI = {roi_result}")
+
+#livecoding and guided practise 3
+complex_data = [
+    {"client": "Alice Smith", "amount": "1200"},
+    {"client": "Bob", "amount": "400"},
+    {"client": "Charlie Brown", "amount": "N/A"},
+    {"client": "Diana Prince", "amount": "5500"},
+    {"client": "Eve", "amount": "Error"},
+    {"client": "Frank Castle", "amount": "800"},
+    {"client": "Grace", "amount": "150.50"},
+    {"client": "Hank Pym", "amount": "-"},
+    {"client": "Ivy", "amount": "3000"},
+    {"client": "Jack Reacher", "amount": "NULL"}
 ]
-roi = []
-for key in ad_campaigns:
+simple_data = {}
+for client in complex_data:
     try:
-       roi_result = (key["revenue"] - key["cost"]) / key["cost"]
-    except ZeroDivisionError:
-        roi_result = 0
-    roi.append(roi_result)
-    print(f"{key['campaign']}: ROI = {roi_result}")
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client['client']} because it has no surname")
+    except ValueError:
+        print(f"Skipping {client['client']} because it is broken")
+    except Exception as e:
+        print(f"Unknown Error: {e}")
+    finally:
+        print("Опрацювання запису про клієнта завершено")
+print(simple_data)
+
 
 
 
