@@ -118,11 +118,29 @@ complex_data = [
 #
 # print(department_avg_salary)
 
-roi_results = []
-for ad in ad_campaigns:
+# roi_results = []
+# for ad in ad_campaigns:
+#     try:
+#         ROI = (ad["revenue"] - ad["cost"]) / ad["cost"]
+#     except ZeroDivisionError:
+#         ROI = 0
+#     roi_results.append(ROI)
+#     print(f"{ad["campaign"]}: ROI = {ROI}")
+
+simple_data = {}
+for client in complex_data:
     try:
-        ROI = (ad["revenue"] - ad["cost"]) / ad["cost"]
-    except ZeroDivisionError:
-        ROI = 0
-    roi_results.append(ROI)
-    print(f"{ad["campaign"]}: ROI = {ROI}")
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client['client']} because it has no surname")
+        continue
+    except ValueError:
+        print(f"Skipping {client['client']} because it is broken")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+    finally:
+        print(f"Client {client['client']} processed")
+
+print(simple_data)
