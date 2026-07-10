@@ -96,6 +96,7 @@ complex_data = [
 #         pass
 # print(suma)
 
+
 # print("Bon".split(" "))
 # surname = []
 # for client in clients_names:
@@ -104,3 +105,21 @@ complex_data = [
 #     except IndexError:
 #         surname.append("unknown")
 # print(surname)
+
+
+# department_avg={}
+# for dep in departments_sales:
+#     try:
+#         department_avg[dep] = departments_sales[dep]/departments_employees[dep]
+#     except ZeroDivisionError:
+#         department_avg[dep] = 0
+# print(department_avg)
+
+
+# for x in ad_campaigns:
+#     try:
+#         x["ROI"] = (x["revenue"]-x["cost"])/x["cost"]
+#     except ZeroDivisionError:
+#         x["ROI"] = 0
+# print(ad_campaigns)
+
