@@ -127,3 +127,17 @@ complex_data = [
 #         average_income[department] = 0
 #
 # print(average_income)
+
+
+
+
+# roi_results = []
+#
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#     except ZeroDivisionError:
+#         roi = 0
+#
+#     roi_results.append(roi)
+#     print(f"{campaign['campaign']}: ROI = {roi}")
