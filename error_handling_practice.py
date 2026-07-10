@@ -82,3 +82,17 @@ for client in clients_names:
     except ValueError:
         surnames.append("Unknown")
 print(surnames)
+
+avg_revenue = {}
+
+for department in departments_sales:
+    try:
+        avg = departments_sales[department]/departments_employees[department]
+        avg_revenue[department] = round(avg,2)
+    except ZeroDivisionError:
+        print(f"Department {department} doesn`t have employees")
+        avg_revenue[department] = 0
+print(avg_revenue)
+
+import json
+print(json.dumps(avg_revenue,  indent=4))
