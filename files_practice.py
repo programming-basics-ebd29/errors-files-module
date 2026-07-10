@@ -23,21 +23,32 @@ import json
 #     writer.writerows(valid_transaction)
 
 
-users_new = []
-with open("files/users.json", "r", encoding="utf-8") as file:
-    users = json.load(file)
-    for user in users:
-        if user["balance"]>1000:
-            users_new.append({
-                "id":user["id"],
-                "balance":user["balance"],
-                "status": "regular"
-            })
-    print(users_new)
+# users_new = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     for user in users:
+#         if user["balance"]>1000:
+#             users_new.append({
+#                 "id":user["id"],
+#                 "balance":user["balance"],
+#                 "status": "regular"
+#             })
+#     print(users_new)
+#
+# with open("files/users.json", "w", encoding="utf-8") as file:
+#     users=json.load(file)
+# for user in users_new:
+#     users["balance"]+=50
+# with open("files/balance_updated.json", "r", encoding="utf-8") as file:
+#     json.dump(users_new, file, indent=4)
 
-with open("files/users.json", "w", encoding="utf-8") as file:
-    users=json.load(file)
-for user in users_new:
-    users["balance"]+=50
-with open("files/balance_updated.json", "r", encoding="utf-8") as file:
-    json.dump(users_new, file, indent=4)
+
+
+while True:
+    filename = input("Enter the file to search:")
+    try:
+        with open(f"files/{filename}", "r", encoding='utf-8') as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("Not found")
+
