@@ -103,7 +103,7 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
-lastnamess = []
+
 for i in complex_data:
     try:
         last_name = i["client"].split(' ')[1]
@@ -120,18 +120,45 @@ print(json.dumps(complex_data, indent=4))
 
 # Ваш код для завдань нижче:
 #WarmUp1
-#statuses = {"Alice": "Active", "Bob": "Vacation"}
-#try:
- #   print(statuses["Charlie"])
-#except KeyError:
- #   print('ХІХІХІХ хахахахха німа Чарлі, всьо')
+statuses = {"Alice": "Active", "Bob": "Vacation"}
+try:
+    print(statuses["Charlie"])
+except KeyError:
+    print('ХІХІХІХ хахахахха німа Чарлі, всьо')
 revenues = [1000, 2000, "N/A", 3000]
 total = 0
 
-#for rev in revenues:
- #   try:
-    #    total += int(rev)
-   # except:
-        #print(f"ENcountered an error {rev}")
+for rev in revenues:
+    try:
+        total += int(rev)
+    except:
+        print(f"ENcountered an error {rev}")
 
-#print("Загальний дохід:", total)
+print("Загальний дохід:", total)
+
+complex_data = [
+    {"client": "Alice Smith", "amount": "1200"},
+    {"client": "Bob", "amount": "400"},
+    {"client": "Charlie Brown", "amount": "N/A"},
+    {"client": "Diana Prince", "amount": "5500"},
+    {"client": "Eve", "amount": "Error"},
+    {"client": "Frank Castle", "amount": "800"},
+    {"client": "Grace", "amount": "150.50"},
+    {"client": "Hank Pym", "amount": "-"},
+    {"client": "Ivy", "amount": "3000"},
+    {"client": "Jack Reacher", "amount": "NULL"}
+]
+for i in complex_data:
+    try:
+        last_name = i["client"].split(' ')[1]
+        i["lastname"] = last_name
+    except IndexError:
+
+        i["lastname"] = 'Unknown'
+    try:
+        i['amount'] = float(i['amount'])
+    except ValueError:
+
+        i['amount'] = 0
+    finally:
+        print(f'Опрацювання запису про клієнта {i} завершено')
