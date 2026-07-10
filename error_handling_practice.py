@@ -140,5 +140,7 @@ for client in complex_data:
         print(f"Skipping {client["client"]} because transaction is not given")
     except Exception as e:
         print(f"Unknown error {e}")
+    finally:
+        print(f"Client {client['client']} processed")
 print(simple_data)
 
