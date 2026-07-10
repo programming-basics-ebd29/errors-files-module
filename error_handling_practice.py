@@ -88,15 +88,23 @@ raw_transactions = [
 #         lastnames.append("Unknown")
 # print(lastnames)
 
-chich={}
-for sale in departments_sales:
-    try:
-        ay=departments_sales[sale]/departments_employees[sale]
-        chich[sale]=ay
-    except ZeroDivisionError:
-        chich[sale]=0
-print(chich)
+# chich={}
+# for sale in departments_sales:
+#     try:
+#         ay=departments_sales[sale]/departments_employees[sale]
+#         chich[sale]=ay
+#     except ZeroDivisionError:
+#         chich[sale]=0
+# print(chich)
 
+kuk=[]
+for c in ad_campaigns:
+    try:
+        roi=(c['revenue']-c['cost'])/c['cost']
+        kuk.append(roi)
+    except ZeroDivisionError:
+        kuk.append(0)
+print(kuk)
 
 
 
