@@ -9,12 +9,7 @@ raw_transactions = [
 ]
 
 # Для Guided Practice 1
-clients_names = [
-    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
-    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack", 
-    "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
-    "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
-]
+
 
 # Для Live Coding 2
 departments_sales = {
@@ -65,3 +60,44 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+# try:
+#     a = int(input("Please enter the first number: "))
+#     b = int(input("Please enter the second number: "))
+#     print(a / b)
+# except ZeroDivisionError:
+#     print("Неможна ділити на 0!")
+# except ValueError:
+#     print("Числа, а не букви!")
+# finally:
+#     print("Спс за роботу!")
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["Alice"])
+# except KeyError:
+#     print("Not found")
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = int(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"{transaction} is not a number")
+
+
+# new_prizviska = []
+# clients_names = [
+#     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+#     "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
+#     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
+#     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+# ]
+#
+# surnames = []
+# for name in clients_names:
+#     try:
+#         surnames.append(name.split()[1])
+#     except IndexError:
+#         surnames.append("Unknown")
+# print(surnames)
