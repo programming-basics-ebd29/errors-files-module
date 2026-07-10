@@ -114,3 +114,16 @@ complex_data = [
 #         surnames.append("Unknown")
 #
 # print(surnames)
+
+
+
+# average_income = {}
+#
+# for department in departments_sales:
+#     try:
+#         average = departments_sales[department] / departments_employees[department]
+#         average_income[department] = average
+#     except ZeroDivisionError:
+#         average_income[department] = 0
+#
+# print(average_income)
