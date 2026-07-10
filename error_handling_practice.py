@@ -65,3 +65,101 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+total = 0
+
+# for t in raw_transactions:
+#     try:
+#         int_t=float(t)
+#         total+=int_t
+#     except ValueError:
+#         print(f"Encountered invalid transaction")
+# print(total)
+
+# last_names=[]
+# for n in clients_names:
+#     try:
+#         last_name=n.split()[1]
+#         last_names.append(last_name)
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+#
+# average_revenue_depart={}
+# for sales in departments_sales:
+#     try:
+#         avg=round(departments_sales[sales]/departments_employees[sales],2)
+#         average_revenue_depart[sales]=avg
+#     except ZeroDivisionError:
+#         print(f"Department {sales} doesnt have employees")
+#         average_revenue_depart[sales]=0
+# print(average_revenue_depart)
+
+# ROI_comp={}
+# for i in ad_campaigns:
+#     try:
+#         ROI=(i["revenue"]-i["cost"])/i["cost"]
+#         ROI_comp[i["campaign"]]=ROI
+#     except ZeroDivisionError:
+#         print("Division by 0")
+#         ROI=0
+#         ROI_comp[i["campaign"]]=0
+# print(ROI_comp)
+
+#
+# for d in complex_data:
+#     try:
+# #         last_name = d["client"].split()[1]
+# #         d["last_name"] = last_name
+# #     except IndexError:
+# #         print(f"Client {d['client']} no last name")
+# #         d["last_name"] = "Unknown"
+# #     try:
+# #         d["amount"]=float(d["amount"])
+# #     except ValueError:
+# #         print(f"Client {d['client']} has bad amount {d['amount']}")
+# #         d["amount"] = 0
+# # print(json.dumps(complex_data, indent=2))
+#
+# suma=0
+# succ=[]
+# with open("files/transactions.csv", "r", encoding="utf-8") as file:
+#     reader = csv.DictReader(file)
+#     for row in reader:
+#         try:
+#             suma+=float(row["amount"])
+#             succ.append(row)
+#         except ValueError:
+#             continue
+# with open("output files/sf.csv", "w") as file:
+#     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+#     writer.writeheader()
+#     writer.writerows(succ)
+# print(suma)
+#
+# unsucc=[]
+# with open("files/transactions.csv", "r", encoding="utf-8") as file:
+#     reader = csv.DictReader(file)
+#     for row in reader:
+#         if row["status"] == "failed":
+#             unsucc.append(row)
+# with open("output files/unsucc.csv", "w") as file:
+#     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+#     writer.writeheader()
+#     writer.writerows(unsucc)
+
+with open("files/users.json", "r") as file:
+    users=json.load(file)
+    for u in users:
+        if u["balance"]>1000:
+            u["status"]="VIP"
+        else:
+            u["status"]="Regular"
+with open("output files/new_users.json", "w") as file:
+    json.dump(users, file, indent=4)
+
+    with open("output files/new_users.json", "r") as file:
+        users = json.load(file)
+        for u in users:
+            u["balance"] += 50
+    with open("output files/new_new_users.json", "w") as file:
+        json.dump(users, file, indent=4)
