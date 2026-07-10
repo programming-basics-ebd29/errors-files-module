@@ -75,3 +75,14 @@ for i in raw_transactions:
     except ValueError:
         print("Error")
 print(total)
+
+
+#2
+lastnames = []
+for i in clients_names:
+    try:
+        a = i.split()[1]
+        lastnames.append(a)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
