@@ -3,40 +3,6 @@
 # ==========================================
 
 
-# Для Live Coding 2
-departments_sales = {
-    "Tech": 150000,
-    "Marketing": 0,
-    "Sales": 450000,
-    "HR": 0,
-    "Finance": 120000,
-    "Legal": 0,
-    "Operations": 85000,
-    "Customer Support": 25000
-}
-departments_employees = {
-    "Tech": 15,
-    "Marketing": 0,
-    "Sales": 30,
-    "HR": 0,
-    "Finance": 8,
-    "Legal": 0,
-    "Operations": 12,
-    "Customer Support": 5
-}
-
-# Для Guided Practice 2
-ad_campaigns = [
-    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
-    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
-    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
-    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
-    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
-    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
-    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
-    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
-]
-
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
@@ -88,16 +54,68 @@ complex_data = [
 # print(f"Suma: {suma}")
 
 
-clients_names = [
-    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
-    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
-    "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
-    "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+# clients_names = [
+#     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+#     "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
+#     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
+#     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+# ]
+# only_surnames=[]
+# for client in clients_names:
+#     try:
+#         only_surnames.append(client.split()[1])
+#     except IndexError:
+#         only_surnames.append("Unknown")
+# print(only_surnames)
+
+
+# departments_sales = {
+#     "Tech": 150000,
+#     "Marketing": 0,
+#     "Sales": 450000,
+#     "HR": 0,
+#     "Finance": 120000,
+#     "Legal": 0,
+#     "Operations": 85000,
+#     "Customer Support": 25000
+# }
+# departments_employees = {
+#     "Tech": 15,
+#     "Marketing": 0,
+#     "Sales": 30,
+#     "HR": 0,
+#     "Finance": 8,
+#     "Legal": 0,
+#     "Operations": 12,
+#     "Customer Support": 5
+# }
+# department_avg_salary={}
+# for key in departments_sales:
+#     try:
+#         avg_sal = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_sal
+#         print(f"Average in {key}: {avg_sal}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} don't have employees")
+# print(department_avg_salary)
+
+
+ad_campaigns = [
+    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
+    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
+    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
+    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
+    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
+    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
+    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
+    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
-only_surnames=[]
-for client in clients_names:
+roi_results=[]
+
+for campaign in ad_campaigns:
     try:
-        only_surnames.append(client.split()[1])
-    except IndexError:
-        only_surnames.append("Unknown")
-print(only_surnames)
+        roi=(campaign["revenue"]-campaign["cost"])/campaign["cost"]
+    except ZeroDivisionError:
+        roi=0
+    roi_results.append(roi)
+    print(f"{campaign['campaign']}: ROI={roi}")
