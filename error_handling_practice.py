@@ -65,3 +65,16 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+statuses = {"Alice": "Active", "Bob": "Vacation"}
+try:
+    print(statuses["Charlie"])
+except KeyError:
+    print("Charlie is not in statuses")
+
+total = 0
+for t in raw_transactions:
+    try:
+        total = total + float(t)
+    except ValueError:
+        print(f"{t} is not an integer")
+print(total)
