@@ -65,3 +65,59 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# a = int(input("Enter the first number: "))
+# b = int(input("Enter the second number: "))
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a / b)
+# except ZeroDivisionError:
+#     print("Ти що не можна ділить на нуль")
+# except ValueError:
+#     print("Числа а не букви")
+# finally:
+#     print("Дякуємо, що скористалися нашим калькулятором!")
+
+# divided = a / b
+# print(divided)
+
+# #warmup
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# # print(statuses.get("Charlie", "Not found"))
+#
+# try:
+#     print(statuses["Charlie"])
+# except KeyError:
+#     print("Not found")
+
+# #livecoding
+# raw_transactions = [
+#     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL",
+#     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
+# ]
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#          transaction = float(transaction)
+#          suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction {transaction}")
+#
+# print(f"Suma is {suma}")
+
+#guidedpractise1
+clients_names = [
+    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
+    "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
+    "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+]
+surnames = []
+for client in clients_names:
+    try:
+        surnames.append(client.split(" ")[1])
+    except IndexError:
+        surnames.append("unknown")
+print(surnames)
