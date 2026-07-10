@@ -123,3 +123,23 @@ complex_data = [
 #         x["ROI"] = 0
 # print(ad_campaigns)
 
+
+db =[]
+
+for client in complex_data:
+    simple_data = {}
+    try:
+        simple_data["name"] = client["client"].split()[0]
+        simple_data["surname"] = client["client"].split()[1]
+        simple_data["amount"] =float(client["amount"])
+    except IndexError:
+        simple_data["surname"] = "unknown"
+        continue
+    except ValueError:
+        simple_data["amount"] = None
+        continue
+    finally:
+        db.append(simple_data)
+        print("")
+print(db)
+
