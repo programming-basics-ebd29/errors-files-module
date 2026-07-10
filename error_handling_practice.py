@@ -96,12 +96,33 @@ complex_data = [
 #         print(f"Skipped transaction {transaction}, because it is ValueEror! ")
 #
 # print(f"СУМА: {suma}")
+#
+# surnames = []
+# for client in clients_names:
+#     try:
+#         surnames.append(client.split(" ")[1])
+#     except IndexError:
+#         surnames.append("Unknown")
+#
+# print(surnames)
 
-surnames = []
-for client in clients_names:
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_sal = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_sal
+#         print(f"Average in {key}: {avg_sal}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} doesn't have employees")
+#         department_avg_salary[key] = 0
+#
+# print(department_avg_salary)
+
+roi_results = []
+for ad in ad_campaigns:
     try:
-        surnames.append(client.split(" ")[1])
-    except IndexError:
-        surnames.append("Unknown")
-
-print(surnames)
+        ROI = (ad["revenue"] - ad["cost"]) / ad["cost"]
+    except ZeroDivisionError:
+        ROI = 0
+    roi_results.append(ROI)
+    print(f"{ad["campaign"]}: ROI = {ROI}")
