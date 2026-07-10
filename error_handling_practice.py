@@ -80,13 +80,24 @@ raw_transactions = [
 #
 # print(total)
 
-lastnames=[]
-for client in clients_names:
+# lastnames=[]
+# for client in clients_names:
+#     try:
+#         lastnames.append(client.split()[1])
+#     except IndexError:
+#         lastnames.append("Unknown")
+# print(lastnames)
+
+chich={}
+for sale in departments_sales:
     try:
-        lastnames.append(client.split()[1])
-    except IndexError:
-        lastnames.append("Unknown")
-print(lastnames)
+        ay=departments_sales[sale]/departments_employees[sale]
+        chich[sale]=ay
+    except ZeroDivisionError:
+        chich[sale]=0
+print(chich)
+
+
 
 
 
