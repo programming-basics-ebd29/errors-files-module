@@ -13,7 +13,7 @@ with open("files/transactions.csv", "r", encoding="utf-8") as file:
         except ValueError:
             continue
 print(succ)
-with open("output_files/st.csv", "w") as file:
+with open("output_files/st.csv", "w", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status"])
     writer.writeheader()
     writer.writerows(succ)
