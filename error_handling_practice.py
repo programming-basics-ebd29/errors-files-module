@@ -113,7 +113,9 @@ for d in complex_data:
     except ValueError:
         print(f"Client {d['client']} has bad amount: {d['amount']}")
         d["amount"] = 0
-print(json.dumps(complex_data, indent=3))
+    finally:
+        print("-"*50)
+        print(f"Опрацювання запису про клієнта {d['client']} завершено")
 
 # Ваш код для завдань нижче:
 statuses = {"Alice": "Active", "Bob": "Vacation"}
@@ -132,3 +134,4 @@ for rev in revenues:
         print("Encountered an invalid revenue")
 
 print("Загальний дохід:", total)
+
