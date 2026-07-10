@@ -1,0 +1,77 @@
+[
+    {
+        "id": 1,
+        "balance": 150.0,
+        "status": "regular"
+    },
+    {
+        "id": 2,
+        "balance": 0.0,
+        "status": "regular"
+    },
+    {
+        "id": 3,
+        "balance": 4500.5,
+        "status": "VIP"
+    },
+    {
+        "id": 4,
+        "balance": 120.75,
+        "status": "regular"
+    },
+    {
+        "id": 5,
+        "balance": -50.0,
+        "status": "regular"
+    },
+    {
+        "id": 6,
+        "balance": 800.0,
+        "status": "regular"
+    },
+    {
+        "id": 7,
+        "balance": 10500.0,
+        "status": "VIP"
+    },
+    {
+        "id": 8,
+        "balance": 5.5,
+        "status": "regular"
+    },
+    {
+        "id": 9,
+        "balance": 250.0,
+        "status": "regular"
+    },
+    {
+        "id": 10,
+        "balance": 0.0,
+        "status": "regular"
+    },
+    {
+        "id": 11,
+        "balance": 1250.0,
+        "status": "VIP"
+    },
+    {
+        "id": 12,
+        "balance": 9999.99,
+        "status": "VIP"
+    },
+    {
+        "id": 13,
+        "balance": -10.0,
+        "status": "regular"
+    },
+    {
+        "id": 14,
+        "balance": 300.0,
+        "status": "regular"
+    },
+    {
+        "id": 15,
+        "balance": 5000.0,
+        "status": "VIP"
+    }
+]
