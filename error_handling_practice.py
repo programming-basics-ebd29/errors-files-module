@@ -1,13 +1,23 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
 
+
+total = 0
+
+for t in raw_transactions:
+    try:
+        int_t = float(t)
+        total += int_t
+    except ValueError:
+        print(f"Encountered invalid transaction")
+print(total)
 # Для Guided Practice 1
 clients_names = [
     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
@@ -15,7 +25,14 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
-
+lastnames_List = []
+for name in clients_names:
+    try:
+        name = name.split()
+        lastnames_List.append(name[1])
+    except IndexError:
+        lastnames_List.append("Unknown")
+print(lastnames_List)
 # Для Live Coding 2
 departments_sales = {
     "Tech": 150000,
@@ -38,6 +55,19 @@ departments_employees = {
     "Customer Support": 5
 }
 
+average_departments_revenue = {}
+
+for r in departments_sales:
+    try:
+        avg = departments_sales[r]/departments_employees[r]
+        average_departments_revenue[r] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {r} doesn't have employees")
+        average_departments_revenue[r] = 0
+
+print(json.dumps(average_departments_revenue, indent=4))
+
+
 # Для Guided Practice 2
 ad_campaigns = [
     {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
@@ -50,6 +80,14 @@ ad_campaigns = [
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
 
+ROI_list =[]
+for c in ad_campaigns:
+    try:
+        ROI = (c["revenue"]-c["cost"])/c["cost"]
+        ROI_list.append(ROI)
+    except ZeroDivisionError:
+        ROI_list.append(0)
+print(ROI_list)
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
@@ -64,4 +102,17 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
+for client in complex_data:
+    try:
+        last_name = client["client"].split()[1]
+        client["client"] = last_name
+    except IndexError:
+        print(f"Client {client['client']} doesn't have name")
+        client["client"] = "Unknown"
+    try:
+        client["amount"] = float(client["amount"])
+    except ValueError:
+        print(f"Client {client['client']} has bad amount {client['amount']}")
+        client["amount"] = 0
+print(json.dumps(complex_data, indent=4))
 # Ваш код для завдань нижче:
