@@ -85,13 +85,20 @@ for c in clients_names:
 print(lastnames)
 
 
-avg_revenue = {}
-for d in departments_sales:
+# avg_revenue = {}
+# for d in departments_sales:
+#     try:
+#         avg += departments_sales[d]/departments_employees[d]
+#         avg_revenue[d] = round(avg, 2)
+#     except ZeroDivisionError:
+#         print(f"Department {d} has no employees")
+#         avg_revenue[d] = 0
+
+rois = []
+for i in ad_campaigns:
     try:
-        avg += departments_sales[d]/departments_employees[d]
-        avg_revenue[d] = round(avg, 2)
+        roi = (i["revenue"] - i["cost"]) / i["cost"]
     except ZeroDivisionError:
-        print(f"Department {d} has no employees")
-        avg_revenue[d] = 0
-
-
+        roi = 0
+    rois.append(roi)
+    print(f"{i['campaign']}: {roi}")
