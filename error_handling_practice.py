@@ -25,7 +25,14 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
-
+lastnames_List = []
+for name in clients_names:
+    try:
+        name = name.split()
+        lastnames_List.append(name[1])
+    except IndexError:
+        lastnames_List.append("Unknown")
+print(lastnames_List)
 # Для Live Coding 2
 departments_sales = {
     "Tech": 150000,
