@@ -70,11 +70,20 @@ complex_data = [
 # except KeyError:
 #     print("Not found")
 
-total=0
-for t in raw_transactions:
+# total=0
+# for t in raw_transactions:
+#     try:
+#         float_t=float(t)
+#         total+=float_t
+#     except ValueError:
+#         print("Invalid transaction", t)
+# print(total)
+
+last_names=[]
+for name in clients_names:
     try:
-        float_t=float(t)
-        total+=float_t
-    except ValueError:
-        print("Invalid transaction", t)
-print(total)
+        ln=name.split()
+        last_names.append(ln[1])
+    except IndexError:
+        last_names.append("Unknown")
+print(last_names)
