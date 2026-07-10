@@ -111,3 +111,18 @@ for i in ad_campaigns:
         print(f"Campaign {i} has zero cost")
     ROI.append({"campaign": i["campaign"], "roi": roi})
 print(ROI)
+
+#5
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} has no last name")
+        d["last name"] = "Unknown"
+
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has no amount")
+print (json.dumps(complex_data, indent = 2))
