@@ -81,7 +81,7 @@ complex_data = [
 # devided = a / b
 # print(devided)
 
-statuses = {"Alice": "Active", "Bob": "Vacation"}
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
 # print(statuses.get("Alice"))
 # print(statuses["Alice"])
 #
@@ -108,3 +108,22 @@ statuses = {"Alice": "Active", "Bob": "Vacation"}
 #     except IndexError:
 #         surname.append("unknown")
 # print(surnames)
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         average = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = average
+#         print(f"Average in {key} : {average}")
+#     except ZeroDivisionError:
+#         print(f"department {key} don't have employees")
+#         department_avg_salary[key] = 0
+# print(department_avg_salary)
+#
+# ROI = []
+# for campaign in ad_campaigns:
+#     try:
+#         ROI = (campaign["revenue"] - campaign["cost"])/campaign["cost"]
+#         print(ROI)
+#     except ZeroDivisionError:
+#         print("ZeroDivisionError")
+
