@@ -79,12 +79,22 @@ complex_data = [
 #         print(f"{t} is not an integer")
 # print(total)
 
-surnames_clients = []
-for client in clients_names:
+# surnames_clients = []
+# for client in clients_names:
+#     try:
+#         last_name = client.split()[1]
+#         surnames_clients.append(last_name)
+#     except IndexError:
+#         surnames_clients.append("Unknown")
+# print(surnames_clients)
+import json
+avg_revenue = {}
+for r in departments_sales:
     try:
-        last_name = client.split()[1]
-        surnames_clients.append(last_name)
-    except IndexError:
-        surnames_clients.append("Unknown")
-print(surnames_clients)
+        avg= departments_sales[r]/departments_employees[r]
+        avg_revenue[r] = round(avg)
+    except ZeroDivisionError:
+        print(f"Department {r} is empty")
+        avg_revenue[r] = 0
+print(json.dumps(avg_revenue, indent=2))
 
