@@ -98,14 +98,14 @@ complex_data = [
 # ]
 #
 #
-# lastnames = []
-# for name in clients_names:
-#     try:
-#         last_name = n.split()[1]
-#         lastnames.append(last_name)
-#     except IndexError:
-#         lastname.append("Unknown")
-# print(lastnames)
+lastnames = []
+for name in clients_names:
+    try:
+        last_name = name.split()[1]
+        lastnames.append(last_name)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
 
 
 
