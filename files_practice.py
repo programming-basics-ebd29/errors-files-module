@@ -65,5 +65,13 @@ import json
 #
 # with open("files/users_bonus.json", "w", encoding="utf-8") as file:
 #     json.dump(users, file, indent=4, ensure_ascii=False)
-
-
+#
+#
+#
+# while True:
+#     filename = input("Enter the file to search: ")
+#     try:
+#         with open (f"files/{filename}", "r", encoding = 'utf-8') as file:
+#             print(file.readlines())
+#     except FileNotFoundError:
+#         print("File not found")
