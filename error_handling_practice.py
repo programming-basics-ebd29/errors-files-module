@@ -65,3 +65,59 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses["Charlie"])
+# except KeyError:
+#     print("Charlie is not in statuses")
+#
+# total = 0
+# for t in raw_transactions:
+#     try:
+#         total = total + float(t)
+#     except ValueError:
+#         print(f"{t} is not an integer")
+# print(total)
+
+# surnames_clients = []
+# for client in clients_names:
+#     try:
+#         last_name = client.split()[1]
+#         surnames_clients.append(last_name)
+#     except IndexError:
+#         surnames_clients.append("Unknown")
+# print(surnames_clients)
+# import json
+# avg_revenue = {}
+# for r in departments_sales:
+#     try:
+#         avg= departments_sales[r]/departments_employees[r]
+#         avg_revenue[r] = round(avg)
+#     except ZeroDivisionError:
+#         print(f"Department {r} is empty")
+#         avg_revenue[r] = 0
+# print(json.dumps(avg_revenue, indent=2))
+# import json
+# roi_campaigns = []
+# for ad in ad_campaigns:
+#     try:
+#         roi = (ad["revenue"] - ad["cost"])/ad["cost"]
+#         roi_campaigns.append(roi)
+#     except ZeroDivisionError:
+#         roi = 0
+#         roi_campaigns.append(roi)
+# print(json.dumps(roi_campaigns, indent=2))
+import json
+for c in complex_data:
+    try:
+        c["last name"] = c["client"].split(" ")[1]
+    except IndexError:
+        c["last name"] = "Unknown"
+    try:
+        c["amount"] = float(c["amount"])
+    except ValueError:
+        c["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {c['client']} завершено")
+print(json.dumps(complex_data, indent=2))
+
