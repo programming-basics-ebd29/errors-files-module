@@ -46,11 +46,20 @@ import json
 # with open("files/users_upd.json", "w", encoding = "utf-8") as f:
 #     json.dump(users_new, f, indent = 4)
 
-with open("files/users_upd.json", "r", encoding = "utf-8") as f:
-    users = json.load(f)
-    new = []
-    for user in users:
-        user["balance"]=user["balance"]+50
-        new.append(user)
-with open("files/users_upd.json", "w", encoding = "utf-8") as f:
-    json.dump(new, f, indent = 4)
+# with open("files/users_upd.json", "r", encoding = "utf-8") as f:
+#     users = json.load(f)
+#     new = []
+#     for user in users:
+#         user["balance"]=user["balance"]+50
+#         new.append(user)
+# with open("files/users_upd.json", "w", encoding = "utf-8") as f:
+#     json.dump(new, f, indent = 4)
+
+
+while True:
+    filename = input("Enter file name: ")
+    try:
+        with open(f"files/{filename}", 'r', encoding = "utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("File not found")
