@@ -64,11 +64,20 @@ import json
 # with open("files/users_updated.json", "w", encoding="utf-8") as file:
 #     json.dump(users_new, file, indent=4)
 
-users_new = []
-with open("files/users.json", "r", encoding="utf-8") as file:
-    users = json.load(file)
-    for user in users:
-        user["balance"] += 50
+# users_new = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     for user in users:
+#         user["balance"] += 50
+#
+# with open("files/users_bonus.json", "w", encoding="utf-8") as file:
+#     json.dump(users, file, indent=4)
 
-with open("files/users_bonus.json", "w", encoding="utf-8") as file:
-    json.dump(users, file, indent=4)
+
+while True:
+    filename = input("Enter the file to search: ")
+    try:
+        with open(f"files/{filename}", "r", encoding="utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("Немає такого файлу")
