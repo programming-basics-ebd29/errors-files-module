@@ -127,19 +127,20 @@ complex_data = [
 #         print(ROI)
 #     except ZeroDivisionError:
 #         print("ZeroDivisionError")
+#
+# simply_data = {}
+# for clients in complex_data:
+#     try:
+#         surname = clients["client"].split()[1]
+#         transaction = int(clients["amount"])
+#         simply_data[surname] = transaction
+#     except IndexError:
+#         print(f"skipping {clients['client']} because it has no surname")
+#         continue
+#     except ValueError:
+#         print(f"skipping {clients['client']} because it is broken")
+#     except Exception as e:
+#         print(f"Unknown error: {e}")
+#     finally:
+#         print(f"Client {clients['client']} procesed")
 
-simply_data = {}
-for clients in complex_data:
-    try:
-        surname = clients["client"].split()[1]
-        transaction = int(clients["amount"])
-        simply_data[surname] = transaction
-    except IndexError:
-        print(f"skipping {clients['client']} because it has no surname")
-        continue
-    except ValueError:
-        print(f"skipping {clients['client']} because it is broken")
-    except Exception as e:
-        print(f"Unknown error: {e}")
-    finally:
-        print(f"Client {clients['client']} procesed")
