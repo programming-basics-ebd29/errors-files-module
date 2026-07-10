@@ -71,46 +71,48 @@ raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", ...
 ]
 
-# for tr in raw_transactions:
-#     try:
-#         float_tr = float(tr)
-#         total = total + float_tr
-#     except Exception as e:
-#         print(f"Invalid input {tr}")
-#
-# print(total)
+for tr in raw_transactions:
+    try:
+        float_tr = float(tr)
+        total = total + float_tr
+    except Exception as e:
+        print(f"Invalid input {tr}")
 
-# lastnames=[]
-# for client in clients_names:
-#     try:
-#         lastnames.append(client.split()[1])
-#     except IndexError:
-#         lastnames.append("Unknown")
-# print(lastnames)
+print(total)
 
-# chich={}
-# for sale in departments_sales:
-#     try:
-#         ay=departments_sales[sale]/departments_employees[sale]
-#         chich[sale]=ay
-#     except ZeroDivisionError:
-#         chich[sale]=0
-# print(chich)
+lastnames=[]
+for client in clients_names:
+    try:
+        lastnames.append(client.split()[1])
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
 
-# kuk=[]
-# for c in ad_campaigns:
-#     try:
-#         roi=(c['revenue']-c['cost'])/c['cost']
-#         kuk.append(roi)
-#     except ZeroDivisionError:
-#         kuk.append(0)
-# print(kuk)
+chich={}
+for sale in departments_sales:
+    try:
+        ay=departments_sales[sale]/departments_employees[sale]
+        chich[sale]=ay
+    except ZeroDivisionError:
+        chich[sale]=0
+print(chich)
+
+kuk=[]
+for c in ad_campaigns:
+    try:
+        roi=(c['revenue']-c['cost'])/c['cost']
+        kuk.append(roi)
+    except ZeroDivisionError:
+        kuk.append(0)
+print(kuk)
 
 for data in complex_data:
     try:
         print(f"{data["client"]}: {int(data['amount'])}")
     except Exception as e:
         print(f"{data['client']}: {data['amount']}")
+    finally:
+        print("Опрацювання запису про клієнта завершено")
 
 
 
