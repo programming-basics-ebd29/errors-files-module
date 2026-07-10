@@ -30,13 +30,21 @@ import json
 #     write.writeheader()
 #     write.writerows(fail)
 
-with open("files/users.json", "r", encoding="utf-8") as file:
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users=json.load(file)
+#     for user in users:
+#         if user["balance"]>1000:
+#             user["status"]="VIP"
+#         else:
+#             user["status"]="Regular"
+# print(users)
+# with open("Output Files/new-users.json", "w", encoding="utf-8") as file:
+#     json.dump(users, file, indent=4)
+
+with open("Output Files/new-users.json", "r", encoding="utf-8") as file:
     users=json.load(file)
     for user in users:
-        if user["balance"]>1000:
-            user["status"]="VIP"
-        else:
-            user["status"]="Regular"
+        user["balance"]+=50
 print(users)
-with open("Output Files/new-users.json", "w", encoding="utf-8") as file:
+with open("Output Files/users_updated.json", "w", encoding="utf-8") as file:
     json.dump(users, file, indent=4)
