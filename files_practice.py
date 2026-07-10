@@ -17,3 +17,5 @@ with open("output files/st.csv", "w", encoding="utf-8", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status"])
     writer.writeheader()
     writer.writerows(succ)
+
+print(f"Total is {suma}")
