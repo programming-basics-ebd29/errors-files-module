@@ -20,3 +20,17 @@ with open("output files/sf.csv", "w") as file:
     writer.writerows(succ)
 
 print(f"Total is {suma}")
+
+
+failed_transactions = []
+with open("files/transactions.csv", "r", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        if row["status"] == "failed":
+            failed_transactions.append(row)
+
+with open("output files/failed_t.csv", "w") as file:
+    writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status"])
+    writer.writeheader()
+    writer.writerows(failed_transactions)
+
