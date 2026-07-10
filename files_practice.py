@@ -48,3 +48,24 @@ import json
 #     writer.writeheader()
 #     writer.writerows(failed_transactions)
 
+
+# users_new  = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#
+#     for user in users:
+#         if user["balance"] > 1000:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "VIP"
+#             })
+#         else:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "regular"
+#             })
+#
+#     print(users_new)
+
