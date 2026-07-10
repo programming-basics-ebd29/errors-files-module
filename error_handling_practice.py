@@ -102,4 +102,17 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
+for client in complex_data:
+    try:
+        last_name = client["client"].split()[1]
+        client["client"] = last_name
+    except IndexError:
+        print(f"Client {client['client']} doesn't have name")
+        client["client"] = "Unknown"
+    try:
+        client["amount"] = float(client["amount"])
+    except ValueError:
+        print(f"Client {client['client']} has bad amount {client['amount']}")
+        client["amount"] = 0
+print(json.dumps(complex_data, indent=4))
 # Ваш код для завдань нижче:
