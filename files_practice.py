@@ -40,3 +40,12 @@ with open("files/users.json", 'r', encoding='utf8') as file_users:
 
 with open("output_files/new_users.json", 'w', encoding='utf8') as file_new_users:
     json.dump(data, file_new_users, indent=4)
+
+with open('output_files/new_users.json', 'r', encoding='utf8') as file_new_users:
+    data = json.load(file_new_users)
+    for user in data:
+        user['balance'] += 2000
+    print(user)
+with open("output_files/users_prem.json", 'w', encoding='utf8') as prem_file_users:
+
+    json.dump(data, prem_file_users, indent=4)
