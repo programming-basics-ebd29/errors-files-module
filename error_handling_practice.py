@@ -65,3 +65,41 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# try:
+#     a =  int(input("Enter first number: "))
+#     b = int(input("Enter second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Помилка: ділення на нуль")
+# except ValueError:
+#     print("NUMBER, NOT STRING")
+# finally:
+#     print("Thank you")
+#
+# statuses = {'Anna': "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses('Alice'))
+# except TypeError:
+#     print("Not found")
+
+
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction {transaction}")
+#
+# print(suma)
+
+l =[]
+for client in clients_names:
+    try :
+         l.append(client.split()[1])
+    except:
+        l.append("Unknown")
+
+print(l)
