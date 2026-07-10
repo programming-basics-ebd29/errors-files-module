@@ -95,11 +95,35 @@ complex_data = [
 #
 # print(suma)
 
-l =[]
-for client in clients_names:
-    try :
-         l.append(client.split()[1])
-    except:
-        l.append("Unknown")
+# l =[]
+# for client in clients_names:
+#     try :
+#          l.append(client.split()[1])
+#     except:
+#         l.append("Unknown")
+#
+# print(l)
 
-print(l)
+# department_avg_salary = {}
+#
+# for  key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_rev
+#         print(f"average in {key} : {avg_rev}")
+#     except ZeroDivisionError:
+#         department_avg_salary[key] = 0
+#         print(f"{key} do not have employees")
+#
+# print(department_avg_salary)
+
+
+
+for key  in ad_campaigns:
+    try:
+        rev = key["revenue"]
+        cost = key["cost"]
+        roi = (rev - cost) / cost
+        print(f"ROI {key["campaign"]}: {roi}")
+    except ZeroDivisionError:
+        print(f"ROI {key["campaign"]}: 0")
