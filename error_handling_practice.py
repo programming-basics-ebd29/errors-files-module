@@ -80,6 +80,14 @@ ad_campaigns = [
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
 
+ROI_list =[]
+for c in ad_campaigns:
+    try:
+        ROI = (c["revenue"]-c["cost"])/c["cost"]
+        ROI_list.append(ROI)
+    except ZeroDivisionError:
+        ROI_list.append(0)
+print(ROI_list)
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
