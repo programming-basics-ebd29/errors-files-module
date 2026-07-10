@@ -219,25 +219,25 @@ complex_data = [
 ]
 
 
-
-for d in complex_data:
-    try:
-        last_name = d["client"].split()[1]
-        d["last_name"] = last_name
-
-    except IndexError:
-            print(f"client {d['client']} has no last name")
-            d["last_name"] = "Unknown"
-    try:
-        d["amount"] = float(d["amount"])
-    except ValueError:
-        print(f"Client {d['client']} has invalid amount")
-        d["amount"] = 0
-    finally:
-        print("-"*50)
-        print(f"Опрацювання запису про клієнтів {d['client']} завершено")
-
-print(json.dumps(complex_data, indent=4))
+#
+# for d in complex_data:
+#     try:
+#         last_name = d["client"].split()[1]
+#         d["last_name"] = last_name
+#
+#     except IndexError:
+#             print(f"client {d['client']} has no last name")
+#             d["last_name"] = "Unknown"
+#     try:
+#         d["amount"] = float(d["amount"])
+#     except ValueError:
+#         print(f"Client {d['client']} has invalid amount")
+#         d["amount"] = 0
+#     finally:
+#         print("-"*50)
+#         print(f"Опрацювання запису про клієнтів {d['client']} завершено")
+#
+# print(json.dumps(complex_data, indent=4))
 
 
 
