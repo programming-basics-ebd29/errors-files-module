@@ -56,16 +56,16 @@ departments_employees = {
     "Customer Support": 5
 }
 
-avg_revenue = {}
-
-for dep in departments_sales:
-    try:
-        avg = departments_sales[dep] / departments_employees[dep]
-        avg_revenue[dep] = round(avg, 2)
-    except ZeroDivisionError:
-        print(f"Department {dep} has zero employees")
-        avg_revenue[dep] = 0
-print(json.dumps(avg_revenue, indent=4))
+# avg_revenue = {}
+#
+# for dep in departments_sales:
+#     try:
+#         avg = departments_sales[dep] / departments_employees[dep]
+#         avg_revenue[dep] = round(avg, 2)
+#     except ZeroDivisionError:
+#         print(f"Department {dep} has zero employees")
+#         avg_revenue[dep] = 0
+# print(json.dumps(avg_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -78,7 +78,15 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
-
+campaign_roi = {}
+for campaign in ad_campaigns:
+    try:
+        roi = (campaign["revenue"] - campaign["cost"])/campaign["cost"]
+        campaign_roi[campaign["campaign"]] = round(roi, 2)
+    except ZeroDivisionError:
+        campaign_roi[campaign["campaign"]] = 0
+        print(f"Campaign {campaign["campaign"]} has zero cost")
+print(json.dumps(campaign_roi, indent=4))
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
