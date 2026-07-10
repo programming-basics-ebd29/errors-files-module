@@ -65,3 +65,51 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["Charlie"])
+#
+# except KeyError:
+#     print("User not found")
+
+#
+# raw_transactions = [
+#     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL",
+#     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
+# ]
+
+# total = 0
+# for t in raw_transactions:
+#     try:
+#         int_t= float(t)
+#         total += int_t
+#     except ValueError:
+#         print(f"Error: Invalid input ")
+# print(total)
+
+# clients_names = [
+#     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+#     "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
+#     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
+#     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+# ]
+#
+#
+# lastnames = []
+# for name in clients_names:
+#     try:
+#         last_name = n.split()[1]
+#         lastnames.append(last_name)
+#     except IndexError:
+#         lastname.append("Unknown")
+# print(lastnames)
+
+
+
+
+
+
+
