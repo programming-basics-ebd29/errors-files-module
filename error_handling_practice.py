@@ -7,6 +7,18 @@ raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
+total = 0
+for t in raw_transactions:
+    try:
+        int_t = float(t)
+        total += int_t
+    except ValueError:
+        print("хаХАХАХАХАХАХХА німа цифєрок, валюерор бозо")
+numbers = [t for t in raw_transactions if t.isnumeric()]
+for t in numbers:
+    int_t = float(t)
+    total += int_t
+print(total)
 
 # Для Guided Practice 1
 clients_names = [
@@ -66,8 +78,8 @@ complex_data = [
 
 # Ваш код для завдань нижче:
 #WarmUp1
-statuses = {"Alice": "Active", "Bob": "Vacation"}
-try:
-    print(statuses["Charlie"])
-except KeyError:
-    print('ХІХІХІХ хахахахха німа Чарлі, всьо')
+#statuses = {"Alice": "Active", "Bob": "Vacation"}
+#try:
+ #   print(statuses["Charlie"])
+#except KeyError:
+ #   print('ХІХІХІХ хахахахха німа Чарлі, всьо')
