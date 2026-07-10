@@ -65,3 +65,81 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("undefined")
+# except ValueError:
+#     print("the invalid entry")
+# finally:
+#     print("End of the program")
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# print(statuses.get("Alice", "N/A"))
+# print(statuses.get("Anna", "N/A"))
+# try:
+#     print(statuses["Anna"])
+# except KeyError:
+#     print("N/A")
+
+#
+# suma = 0
+# for x in raw_transactions:
+#     try:
+#         suma += float(x)
+#     except ValueError:
+#         pass
+# print(suma)
+
+
+# print("Bon".split(" "))
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("unknown")
+# print(surname)
+
+
+# department_avg={}
+# for dep in departments_sales:
+#     try:
+#         department_avg[dep] = departments_sales[dep]/departments_employees[dep]
+#     except ZeroDivisionError:
+#         department_avg[dep] = 0
+# print(department_avg)
+
+
+# for x in ad_campaigns:
+#     try:
+#         x["ROI"] = (x["revenue"]-x["cost"])/x["cost"]
+#     except ZeroDivisionError:
+#         x["ROI"] = 0
+# print(ad_campaigns)
+
+
+db =[]
+
+for client in complex_data:
+    simple_data = {}
+    try:
+        simple_data["name"] = client["client"].split()[0]
+        simple_data["surname"] = client["client"].split()[1]
+        simple_data["amount"] =float(client["amount"])
+    except IndexError:
+        simple_data["surname"] = "unknown"
+        continue
+    except ValueError:
+        simple_data["amount"] = None
+        continue
+    finally:
+        db.append(simple_data)
+        print("")
+print(db)
+
