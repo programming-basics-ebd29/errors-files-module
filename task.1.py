@@ -10,9 +10,10 @@ with open("files/transactions.csv", "r", encoding="utf-8") as file:
             successful.append(row)
         except ValueError:
             continue
-print(successful)
 
 with open("output_files/successful.transactions.csv", "w") as file:
     writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status"])
     writer.writeheader()
     writer.writerows(successful)
+
+print(f"Total successful transactions: {total}")
