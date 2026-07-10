@@ -67,7 +67,7 @@ for i in departments_sales:
     except ZeroDivisionError:
         print(f"Encountered an error {i}, ZERO WORKERS")
         average_revenue[i] = 0
-print(json.dumps(average_revenue, indent=4))
+#print(json.dumps(average_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -81,13 +81,15 @@ ad_campaigns = [
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
 ROI = {}
-for campaign in ad_campaigns:
-    try:
-        campaign["ROI"] = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
-        ROI[campaign["campaign"]] = campaign["ROI"]
-    except ZeroDivisionError:
-        campaign["ROI"] = 0
-print(json.dumps(ROI, indent=4))
+#for campaign in ad_campaigns:
+   # try:
+    #    campaign["ROI"] = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+    #    ROI[campaign["campaign"]] = campaign["ROI"]
+    #    ad_campaigns.append(campaign["ROI"])
+   # except ZeroDivisionError:
+    #    campaign["ROI"] = 0
+#print(json.dumps(ROI, indent=4))
+
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
@@ -101,6 +103,20 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+lastnamess = []
+for i in complex_data:
+    try:
+        last_name = i["client"].split(' ')[1]
+        i["lastname"] = last_name
+    except IndexError:
+        print(f'Client {i["client"]} Encountered an error: no last name found')
+        i["lastname"] = 'Unknown'
+    try:
+        i['amount'] = float(i['amount'])
+    except ValueError:
+        print(f'Client {i["client"]} Encountered an error: no amount found')
+        i['amount'] = 0
+print(json.dumps(complex_data, indent=4))
 
 # Ваш код для завдань нижче:
 #WarmUp1
