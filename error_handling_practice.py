@@ -156,3 +156,10 @@ with open("files/users.json", "r") as file:
             u["status"]="Regular"
 with open("output files/new_users.json", "w") as file:
     json.dump(users, file, indent=4)
+
+    with open("output files/new_users.json", "r") as file:
+        users = json.load(file)
+        for u in users:
+            u["balance"] += 50
+    with open("output files/new_new_users.json", "w") as file:
+        json.dump(users, file, indent=4)
