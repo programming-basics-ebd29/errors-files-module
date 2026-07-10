@@ -102,3 +102,12 @@ for i in departments_sales:
 print(avr_revenue)
 print(json.dumps(avr_revenue, indent = 2))
 
+#4
+ROI = []
+for i in ad_campaigns:
+    try:
+        roi = (i["revenue"] - i["cost"])/i["cost"]
+    except ZeroDivisionError:
+        print(f"Campaign {i} has zero cost")
+    ROI.append({"campaign": i["campaign"], "roi": roi})
+print(ROI)
