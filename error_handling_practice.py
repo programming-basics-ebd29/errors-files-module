@@ -111,22 +111,24 @@ complex_data = [
 #         ROI_comp[i["campaign"]]=0
 # print(ROI_comp)
 
-for d in complex_data:
-    try:
-        last_name = d["client"].split()[1]
-        d["last_name"] = last_name
-    except IndexError:
-        print(f"Client {d['client']} no last name")
-        d["last_name"] = "Unknown"
-    try:
-        d["amount"]=float(d["amount"])
-    except ValueError:
-        print(f"Client {d['client']} has bad amount {d['amount']}")
-        d["amount"] = 0
-    finally:
-        print(f"Опрацьовано {d['client']}")
-        print("-" * 50)
-print(json.dumps(complex_data, indent=2))
+# for d in complex_data:
+#     try:
+#         last_name = d["client"].split()[1]
+#         d["last_name"] = last_name
+#     except IndexError:
+#         print(f"Client {d['client']} no last name")
+#         d["last_name"] = "Unknown"
+#     try:
+#         d["amount"]=float(d["amount"])
+#     except ValueError:
+#         print(f"Client {d['client']} has bad amount {d['amount']}")
+#         d["amount"] = 0
+#     finally:
+#         print(f"Опрацьовано {d['client']}")
+#         print("-" * 50)
+# print(json.dumps(complex_data, indent=2))
+
+
 
 
 
