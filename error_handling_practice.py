@@ -65,3 +65,83 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# try:
+#     a =  int(input("Enter first number: "))
+#     b = int(input("Enter second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Помилка: ділення на нуль")
+# except ValueError:
+#     print("NUMBER, NOT STRING")
+# finally:
+#     print("Thank you")
+#
+# statuses = {'Anna': "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses('Alice'))
+# except TypeError:
+#     print("Not found")
+
+
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction {transaction}")
+#
+# print(suma)
+
+# l =[]
+# for client in clients_names:
+#     try :
+#          l.append(client.split()[1])
+#     except:
+#         l.append("Unknown")
+#
+# print(l)
+
+# department_avg_salary = {}
+#
+# for  key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_rev
+#         print(f"average in {key} : {avg_rev}")
+#     except ZeroDivisionError:
+#         department_avg_salary[key] = 0
+#         print(f"{key} do not have employees")
+#
+# print(department_avg_salary)
+
+
+
+# for key  in ad_campaigns:
+#     try:
+#         rev = key["revenue"]
+#         cost = key["cost"]
+#         roi = (rev - cost) / cost
+#         print(f"ROI {key["campaign"]}: {roi}")
+#     except ZeroDivisionError:
+#         print(f"ROI {key["campaign"]}: 0")
+
+
+# simple_data = {}
+#
+# for client in complex_data:
+#     try:
+#         surname = client["client"].split(" ")[1]
+#         transaction = int(client["amount"])
+#         simple_data[surname] = transaction
+#     except IndexError:
+#         print(f"Skipping {client['client']}")
+#     except ValueError:
+#         print("skipping because it broken")
+#     except Exception:
+#         print("something went wrong")
+#     finally:
+#         print("Опрацювання запису про клієнта завершено")
+# print(simple_data)
