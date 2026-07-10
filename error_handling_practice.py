@@ -65,3 +65,13 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+#1
+total = 0
+for i in raw_transactions:
+    try:
+        int_t=float(i)
+        total += int_t
+    except ValueError:
+        print("Error")
+print(total)
