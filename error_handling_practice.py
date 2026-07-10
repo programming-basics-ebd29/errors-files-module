@@ -65,3 +65,19 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+total=0
+raw_transactions = [
+    "1500", "200", "N/A", "450", "Cancel", "3000", ...
+]
+
+for tr in raw_transactions:
+    try:
+        float_tr = float(tr)
+        total = total + float_tr
+    except Exception as e:
+        print(f"Invalid input {tr}")
+
+print(total)
+
+
