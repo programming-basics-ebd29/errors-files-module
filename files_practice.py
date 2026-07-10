@@ -19,3 +19,12 @@ with open('output_files/st.csv', 'w', newline="", encoding='utf8') as file:
     writer.writerows(successful_ops)
     print(suma)
 
+failed_ops = []
+with open('files/transactions.csv', 'r', encoding='utf8') as file:
+    reader = list(csv.DictReader(file))
+    failed_ops = [row for row in reader if row['status'] == 'failed']
+print(failed_ops)
+with open('output_files/st(fail).csv', 'w', newline="", encoding='utf8') as file:
+    writer = csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+    writer.writeheader()
+    writer.writerows(failed_ops)
