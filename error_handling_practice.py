@@ -83,14 +83,25 @@ total = 0
 #     except IndexError:
 #         last_names.append("Unknown")
 # print(last_names)
+#
+# average_revenue_depart={}
+# for sales in departments_sales:
+#     try:
+#         avg=round(departments_sales[sales]/departments_employees[sales],2)
+#         average_revenue_depart[sales]=avg
+#     except ZeroDivisionError:
+#         print(f"Department {sales} doesnt have employees")
+#         average_revenue_depart[sales]=0
+# print(average_revenue_depart)
 
-average_revenue_depart={}
-for sales in departments_sales:
+ROI_comp={}
+for i in ad_campaigns:
     try:
-        avg=round(departments_sales[sales]/departments_employees[sales],2)
-        average_revenue_depart[sales]=avg
+        ROI=(i["revenue"]-i["cost"])/i["cost"]
+        ROI_comp[i["campaign"]]=ROI
     except ZeroDivisionError:
-        print(f"Department {sales} doesnt have employees")
-        average_revenue_depart[sales]=0
-print(average_revenue_depart)
+        print("Division by 0")
+        ROI=0
+        ROI_comp[i["campaign"]]=0
+print(ROI_comp)
 
