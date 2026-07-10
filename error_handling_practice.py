@@ -2,6 +2,7 @@
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
 import json
+from math import trunc
 
 # Для Live Coding 1
 raw_transactions = [
@@ -120,14 +121,47 @@ complex_data = [
 #         print(f"Department {dep} does not have eployees")
 # print("Average revenue by department: ",json.dumps(avg_rev,indent=2))
 
-ad_roi={}
-for ad in ad_campaigns:
-    try:
-        rev=ad["revenue"]
-        cost=ad["cost"]
-        roi=(rev-cost)/cost
-        ad_roi[ad["campaign"]]=roi
-    except ZeroDivisionError:
-        print("Zero costs for the ad", ad)
-print("The ROI for each advertisement:",ad_roi)
+# ad_roi={}
+# for ad in ad_campaigns:
+#     try:
+#         rev=ad["revenue"]
+#         cost=ad["cost"]
+#         roi=(rev-cost)/cost
+#         ad_roi[ad["campaign"]]=roi
+#     except ZeroDivisionError:
+#         print("Zero costs for the ad", ad)
+# print("The ROI for each advertisement:",ad_roi)
+#
 
+for c in complex_data:
+    try:
+        ln=c["client"].split()
+        c["Last_Name"]=ln[1]
+    except Exception as e:
+        print("Unknown Last Name in", c)
+        c["Last_Name"]="Unknown"
+    try:
+        int_amount=int(c["amount"])
+        c["amount"]=int_amount
+    except Exception as e:
+        print("Unknown Amount in", c)
+        c["amount"]="Unknown"
+print(complex_data)
+
+for c in complex_data:
+    try:
+        ln=c["client"].split()
+        c["Last_Name"]=ln[1]
+    except Exception as e:
+        print("Unknown Last Name in", c)
+        c["Last_Name"]="Unknown"
+    try:
+        int_amount=int(c["amount"])
+        c["amount"]=int_amount
+    except Exception as ee:
+        print("Unknown Amount in", c)
+        c["amount"]="Unknown"
+    finally:
+        print(f"Опрацювання запису про клієнта {c['client']} завершено")
+
+print(complex_data)
