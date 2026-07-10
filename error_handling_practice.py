@@ -108,14 +108,13 @@ for d in complex_data:
     try:
         last_name = d["client"].split()[1]
         d["last_name"] = last_name
-    except IndexError:
-        print(f"Client {d["client"]} no last name")
-        d["last_name"] = "Unknown"
-    try:
         d["amount"] = float(d["amount"])
+    except IndexError:
+        d["last_name"] = "Unknown"
     except ValueError:
-        print(f"Client {d['client']} has bad amount: {d['amount']}")
         d["amount"] = 0
+    finally:
+        print(f"Опрацьовано клієнта: {d['client']}")
 
 print(complex_data)
 
