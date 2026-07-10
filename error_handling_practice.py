@@ -141,3 +141,20 @@ complex_data = [
 #
 #     roi_results.append(roi)
 #     print(f"{campaign['campaign']}: ROI = {roi}")
+
+
+simple_data = {}
+for client in complex_data:
+    try:
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client['client']}")
+        continue
+    except ValueError:
+        print(f"Skipping {client['client']}")
+    except Exeption as e:
+        print(f"Unknown error {e}")
+
+print(simple_data)
