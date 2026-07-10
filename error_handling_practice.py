@@ -1,12 +1,24 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+import json
+from xmlrpc import client
 
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
+
+total = 0
+for transaction in raw_transactions:
+    try:
+        transaction=float(transaction)
+        total = total + transaction
+    except ValueError:
+        print(f"Invalid transaction {transaction}")
+print(total)
+
 
 # Для Guided Practice 1
 clients_names = [
@@ -16,6 +28,14 @@ clients_names = [
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
 
+lastnames = []
+for a in clients_names:
+    try:
+        last_name = a.split()[1]
+        lastnames.append(last_name)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
 # Для Live Coding 2
 departments_sales = {
     "Tech": 150000,
@@ -38,6 +58,15 @@ departments_employees = {
     "Customer Support": 5
 }
 
+avg_revenue={}
+for a in departments_sales:
+    try:
+        avg=departments_sales[a]/departments_employees[a]
+        avg_revenue[a]=round(avg, 1)
+    except ZeroDivisionError:
+        avg_revenue[a] = 'Zero employees'
+print(json.dumps(avg_revenue, indent=4))
+
 # Для Guided Practice 2
 ad_campaigns = [
     {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
@@ -49,6 +78,15 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+Roi={}
+for a in ad_campaigns:
+    try:
+        Roi[a["campaign"]]=(a["revenue"]-a["cost"])/a["cost"]
+    except ZeroDivisionError:
+        Roi[a["campaign"]]="Zero costs"
+print(json.dumps(Roi, indent=4))
+
+
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
@@ -63,5 +101,18 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+clean_data={}
+for a in complex_data:
+    try:
+        a["client"].split()[1]
+    except IndexError:
+        a["client"]=a["client"].split()[0] + " " + "Unknown"
+    try:
+        a["amount"]=float(a["amount"])
+    except ValueError:
+        a["amount"]="N/A"
+    finally:
+        print(f"Client {a['client']} was audited")
+print(json.dumps(complex_data, indent=4))
 
 # Ваш код для завдань нижче:
