@@ -21,6 +21,7 @@ with open("output file/st.csv", "w", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=["id", "amount", "category", "status"])
     writer.writeheader()
     writer.writerows(succ)
+print(suma)
 
 
 
