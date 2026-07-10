@@ -1,6 +1,7 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+import json
 
 # Для Live Coding 1
 raw_transactions = [
@@ -35,7 +36,7 @@ for name in clients_names:
         lastnames.append(last_name)
     except IndexError:
         lastnames.append("Unknown")
-print(lastnames)
+#print(lastnames)
 
 # Для Live Coding 2
 departments_sales = {
@@ -58,6 +59,15 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+average_revenue = {}
+for i in departments_sales:
+    try:
+        avg = departments_sales[i] / departments_employees[i]
+        average_revenue[i] = avg
+    except ZeroDivisionError:
+        print(f"Encountered an error {i}, ZERO WORKERS")
+        average_revenue[i] = 0
+print(json.dumps(average_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -92,3 +102,13 @@ complex_data = [
  #   print(statuses["Charlie"])
 #except KeyError:
  #   print('ХІХІХІХ хахахахха німа Чарлі, всьо')
+revenues = [1000, 2000, "N/A", 3000]
+total = 0
+
+#for rev in revenues:
+ #   try:
+    #    total += int(rev)
+   # except:
+        #print(f"ENcountered an error {rev}")
+
+#print("Загальний дохід:", total)
