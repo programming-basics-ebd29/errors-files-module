@@ -60,12 +60,21 @@ import json
 # with open("files/users_updated.json", "w", encoding="utf-8") as file:
 #     json.dump(user_new, file, indent=4)
 
-new_balance_list = []
-with open("files/users_updated.json", "r", encoding="utf-8") as file:
-    users = json.load(file)
-    for user in users:
-        user["balance"] += 50
-        new_balance_list.append(user)
+# new_balance_list = []
+# with open("files/users_updated.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     for user in users:
+#         user["balance"] += 50
+#         new_balance_list.append(user)
+#
+# with open("files/users_updated_balance.json", "w", encoding="utf-8") as file:
+#     json.dump(new_balance_list, file, indent=4)
 
-with open("files/users_updated_balance.json", "w", encoding="utf-8") as file:
-    json.dump(new_balance_list, file, indent=4)
+
+while True:
+    filename = input("Enter the file name:")
+    try:
+        with open(f"files/{filename}","r", encoding="utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("File not found")
