@@ -1,6 +1,8 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+import json
+from math import trunc
 
 # Для Live Coding 1
 raw_transactions = [
@@ -64,4 +66,102 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
-# Ваш код для завдань нижче:
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses["Charlie"])
+# except KeyError:
+#     print("Not found")
+
+# total=0
+# for t in raw_transactions:
+#     try:
+#         float_t=float(t)
+#         total+=float_t
+#     except ValueError:
+#         print("Invalid transaction", t)
+# print(total)
+
+# last_names=[]
+# for name in clients_names:
+#     try:
+#         ln=name.split()
+#         last_names.append(ln[1])
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+
+# revenues = [1000, 2000, "500", 3000]
+# total = 0
+#
+# for rev in revenues:
+#     try:
+#         total += int(rev)
+#     except:
+#         print(f"ERROR: invalid value {rev}")
+#
+# print("Загальний дохід:", total)
+#
+#
+# total_revenue = 50000
+# clients_count = 0
+#
+# try:
+#     average = total_revenue / clients_count
+#     print("Середній дохід:", average)
+# except Exception as e:
+#     print("ERROR:", e)
+
+# avg_rev={}
+#
+# for dep in departments_sales:
+#     try:
+#         avg = departments_sales[dep]/departments_employees[dep]
+#         avg_rev[dep]=round(avg,2)
+#     except ZeroDivisionError:
+#         print(f"Department {dep} does not have eployees")
+# print("Average revenue by department: ",json.dumps(avg_rev,indent=2))
+
+# ad_roi={}
+# for ad in ad_campaigns:
+#     try:
+#         rev=ad["revenue"]
+#         cost=ad["cost"]
+#         roi=(rev-cost)/cost
+#         ad_roi[ad["campaign"]]=roi
+#     except ZeroDivisionError:
+#         print("Zero costs for the ad", ad)
+# print("The ROI for each advertisement:",ad_roi)
+#
+
+for c in complex_data:
+    try:
+        ln=c["client"].split()
+        c["Last_Name"]=ln[1]
+    except Exception as e:
+        print("Unknown Last Name in", c)
+        c["Last_Name"]="Unknown"
+    try:
+        int_amount=int(c["amount"])
+        c["amount"]=int_amount
+    except Exception as e:
+        print("Unknown Amount in", c)
+        c["amount"]="Unknown"
+print(complex_data)
+
+for c in complex_data:
+    try:
+        ln=c["client"].split()
+        c["Last_Name"]=ln[1]
+    except Exception as e:
+        print("Unknown Last Name in", c)
+        c["Last_Name"]="Unknown"
+    try:
+        int_amount=int(c["amount"])
+        c["amount"]=int_amount
+    except Exception as ee:
+        print("Unknown Amount in", c)
+        c["amount"]="Unknown"
+    finally:
+        print(f"Опрацювання запису про клієнта {c['client']} завершено")
+
+print(complex_data)
