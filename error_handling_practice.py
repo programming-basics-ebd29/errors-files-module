@@ -71,13 +71,25 @@ raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", ...
 ]
 
-for tr in raw_transactions:
-    try:
-        float_tr = float(tr)
-        total = total + float_tr
-    except Exception as e:
-        print(f"Invalid input {tr}")
+# for tr in raw_transactions:
+#     try:
+#         float_tr = float(tr)
+#         total = total + float_tr
+#     except Exception as e:
+#         print(f"Invalid input {tr}")
+#
+# print(total)
 
-print(total)
+lastnames=[]
+for client in clients_names:
+    try:
+        lastnames.append(client.split()[1])
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
+
+
+
+
 
 
