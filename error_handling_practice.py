@@ -110,13 +110,13 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
-
-for campaign in ad_campaigns:
-    try:
-        roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
-        print(f"ROI of campaign {campaign['campaign']} is {roi}")
-    except ZeroDivisionError:
-        print(f"Cannot calculate ROI of campaign {campaign['campaign']}")
+#
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#         print(f"ROI of campaign {campaign['campaign']} is {roi}")
+#     except ZeroDivisionError:
+#         print(f"Cannot calculate ROI of campaign {campaign['campaign']}")
 
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
@@ -130,4 +130,21 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+
+simple_data = {}
+
+for client in complex_data:
+    try:
+        surname = client["client"].split(" ")[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"skipping {client['client']} because it has no surname")
+        continue
+    except ValueError:
+        print(f"skipping {client['client']} because it is broken")
+    except Exception as e:
+        print(f"unknown error: {e}")
+
+print(simple_data)
 
