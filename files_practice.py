@@ -86,3 +86,12 @@ import json
 # print(users)
 
 
+
+
+# while True:
+#     filename = input("Enter file to search: ")
+#     with open(f"files/{filename}","r", encoding="utf-8") as file:
+#         print(file.readlines())
+#     except FileNotFoundError:
+#         print("Немає")
+
