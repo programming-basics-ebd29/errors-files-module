@@ -65,3 +65,86 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+#1
+total = 0
+for i in raw_transactions:
+    try:
+        int_t=float(i)
+        total += int_t
+    except ValueError:
+        print("Error")
+print(total)
+
+
+#2
+lastnames = []
+for i in clients_names:
+    try:
+        a = i.split()[1]
+        lastnames.append(a)
+    except IndexError:
+        lastnames.append("Unknown")
+print(lastnames)
+
+#3
+import json
+
+
+avr_revenue = {}
+for i in departments_sales:
+    try:
+        avg = departments_sales[i] / departments_employees[i]
+        avr_revenue[i] = avg
+    except ZeroDivisionError:
+        print(f"Department {i} has zero employees")
+        avr_revenue[i] = 0
+print(avr_revenue)
+print(json.dumps(avr_revenue, indent = 2))
+
+#4
+ROI = []
+for i in ad_campaigns:
+    try:
+        roi = (i["revenue"] - i["cost"])/i["cost"]
+    except ZeroDivisionError:
+        print(f"Campaign {i} has zero cost")
+    ROI.append({"campaign": i["campaign"], "roi": roi})
+print(ROI)
+
+#5
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} has no last name")
+        d["last name"] = "Unknown"
+
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has no amount")
+print (json.dumps(complex_data, indent = 2))
+
+
+#6
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} has no last name")
+        d["last name"] = "Unknown"
+    finally:
+        print(f"Опрацювання last name клієнта {d['client']} завершено")
+
+
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has no amount")
+    finally:
+        print(f"Опрацювання amount клієнта {d['client']} завершено")
+print (json.dumps(complex_data, indent = 2))
+
