@@ -8,6 +8,8 @@ raw_transactions = [
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
 
+
+
 # Для Guided Practice 1
 clients_names = [
     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
@@ -15,6 +17,7 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+
 
 # Для Live Coding 2
 departments_sales = {
@@ -65,3 +68,12 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+total = 0
+
+for t in raw_transactions:
+    try:
+        int_t=float(t)
+        total+=int_t
+    except ValueError:
+        print(f"Encountered invalid transaction")
+print(total)
