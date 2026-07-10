@@ -1,7 +1,7 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
@@ -88,13 +88,26 @@ complex_data = [
 #         last_names.append("Unknown")
 # print(last_names)
 
-average_revenue_depart={}
-for sales in departments_sales:
+# average_revenue_depart={}
+# for sales in departments_sales:
+#     try:
+#         avg=round(departments_sales[sales]/departments_employees[sales],2)
+#         average_revenue_depart[sales]=avg
+#     except ZeroDivisionError:
+#         print(f"Department {sales} doesnt have employees")
+#         average_revenue_depart[sales]=0
+# print(json.dumps(average_revenue_depart, indent=2))
+#
+
+# (revenue - cost) / cost
+ROI_comp={}
+for i in ad_campaigns:
     try:
-        avg=round(departments_sales[sales]/departments_employees[sales],2)
-        average_revenue_depart[sales]=avg
+        ROI=(i["revenue"]-i["cost"])/i["cost"]
+        ROI_comp[i["campaign"]]=ROI
     except ZeroDivisionError:
-        print(f"Department {sales} doesnt have employees")
-        average_revenue_depart[sales]=0
-print(average_revenue_depart)
+        print("Division by 0")
+        ROI=0
+        ROI_comp[i["campaign"]]=0
+print(ROI_comp)
 
