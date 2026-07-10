@@ -80,7 +80,14 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
-
+ROI = {}
+for campaign in ad_campaigns:
+    try:
+        campaign["ROI"] = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+        ROI[campaign["campaign"]] = campaign["ROI"]
+    except ZeroDivisionError:
+        campaign["ROI"] = 0
+print(json.dumps(ROI, indent=4))
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
