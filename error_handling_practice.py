@@ -64,4 +64,17 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
-# Ваш код для завдань нижче:
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# try:
+#     print(statuses["Charlie"])
+# except KeyError:
+#     print("Not found")
+
+total=0
+for t in raw_transactions:
+    try:
+        float_t=float(t)
+        total+=float_t
+    except ValueError:
+        print("Invalid transaction", t)
+print(total)
