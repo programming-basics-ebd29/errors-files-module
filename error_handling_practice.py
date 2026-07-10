@@ -96,3 +96,14 @@ print(avg_revenue)
 
 import json
 print(json.dumps(avg_revenue,  indent=4))
+
+roi_list = {}
+for company in ad_campaigns:
+    try:
+        roi=(company["revenue"]-company["cost"])/company["cost"]
+        roi_list[company["campaign"]] = roi
+    except ZeroDivisionError:
+        roi_list[company["campaign"]] = "Invalid"
+        print(f"{company['campaign']} has 0 cost")
+print(json.dumps(roi_list, indent=4))
+
