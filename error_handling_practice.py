@@ -1,3 +1,4 @@
+import json
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
@@ -53,6 +54,15 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+avg_revenue={}
+for r in departments_sales:
+    try:
+        avg=departments_sales[r]/departments_employees[r]
+        avg_revenue[r]=round(avg,2)
+    except ZeroDivisionError:
+        print(f"Department {r} does not have employees.")
+        avg_revenue[r]=0
+print(json.dumps(avg_revenue))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -65,6 +75,13 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+
+for u in ad_campaigns:
+    try:
+        roi_camp=(u["revenue"]-u["cost"])/u["cost"]
+    except ZeroDivisionError:
+        roi_camp=0
+    print(f"{u["campaign"]}: {roi_camp}")
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
