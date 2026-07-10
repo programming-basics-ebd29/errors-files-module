@@ -1,20 +1,13 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+from dis import UNKNOWN
 
 # Для Live Coding 1
-raw_transactions = [
-    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
-    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
-]
+
 
 # Для Guided Practice 1
-clients_names = [
-    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
-    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack", 
-    "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
-    "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
-]
+
 
 # Для Live Coding 2
 departments_sales = {
@@ -65,3 +58,52 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Division by zero is not possible")
+# except ValueError:
+#     print("Please enter a number")
+# finally:
+#     print("Thank you for using this program")
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["alice"])
+# except KeyError:
+#     print("Not Found")
+
+raw_transactions = [
+    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL",
+    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
+]
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction: {transaction} because it is not an integer.")
+#
+# print(f"Sum: {suma}")
+
+clients_names = [
+    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
+    "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
+    "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
+]
+
+surnames = []
+
+for name in clients_names:
+    try:
+        surnames.append(name.split(" ")[1])
+    except IndexError:
+        surnames.append("Unknown")
+print(surnames)
