@@ -65,3 +65,84 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# a = int(input("Enter the first number: "))
+# b = int(input("Enter the second number: "))
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a / b)
+# except ZeroDivisionError:
+#     print("Ти шо, не можна ділити на нуль.")
+# except ValueError:
+#     print("Числа, а не букви.")
+# finally:
+#     print("Дякуємо, що скористалися нашим калькулятором.")
+
+# divided = a / b
+# print(divided)
+
+# statuses = {"Anna": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["Alice"])
+# except KeyError:
+#     print("Not found")
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction {transaction}, because it is ValueError!")
+#
+# print(f"Sum: {suma}")
+
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("Unknown")
+# print(surname)
+
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         average_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = average_rev
+#         print(f"Average in {key}: {average_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} does not have employees.")
+#         department_avg_salary[key] = 0
+#
+# print(department_avg_salary)
+
+# roi_results =[]
+# for ad in ad_campaigns:
+#     try:
+#         roi = (ad["revenue"] - ad["cost"])/ ad["cost"]
+#     except ZeroDivisionError:
+#         roi = 0
+#     roi_results.append(roi)
+# print(f"{ad["campaign"]}: {roi_results}")
+
+simple_data = {}
+for client in complex_data:
+    try:
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client["client"]} because they have no surname")
+    except ValueError:
+        print(f"Skipping {client["client"]} because it is broken")
+    except Exception as e:
+        print(f"Unknown error: {e}")
+    finally:
+        print(f"Client {client['client']} processed")
+
+print(simple_data)
+
