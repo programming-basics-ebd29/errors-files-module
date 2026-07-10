@@ -2,11 +2,7 @@
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
 
-# Для Live Coding 1
-raw_transactions = [
-    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
-    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
-]
+
 
 # Для Guided Practice 1
 clients_names = [
@@ -65,3 +61,86 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+#
+# try:
+#     a = int(input("Please enter the first number: "))
+#     b = int(input("Please enter the second number "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Division by zero")
+# except ValueError:
+#     print("Please enter a number")
+# finally:
+#     print("Goodbye")
+
+# divided = a/b
+# print(divided)
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# print(statuses.get("Alice", "Not found"))
+#
+# try:
+#     print(statuses["Alice"])
+# except KeyError:
+#     print("not found")
+
+# Для Live Coding 1
+raw_transactions = [
+    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL",
+    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
+]
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction {transaction}, because it is not an integer.")
+#
+# print(f"СУМА: {suma}")
+
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("Unknown")
+#
+# print(surname)
+
+# dep_average_sales = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         dep_average_sales[key] = avg_rev
+#         print(f"Average in {key}: {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} is empty")
+#         dep_average_sales[key] = 0
+#
+# print(dep_average_sales)
+
+# for statistic in ad_campaigns:
+#     try:
+#         roi = (statistic["revenue"] - statistic["cost"]) / statistic["cost"]
+#         print(f"ROI for {statistic["campaign"]}: {roi}")
+#     except ZeroDivisionError:
+#         print(f"Campaign {statistic["campaign"]} has no cost")
+
+simple_data = {}
+for client in complex_data:
+    try:
+        surname = client["client"].split(" ")[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client["client"]} because they do not have surname")
+    except ValueError:
+        print(f"Skipping {client["client"]} because transaction is not given")
+    except Exception as e:
+        print(f"Unknown error {e}")
+    finally:
+        print(f"Client {client['client']} processed")
+print(simple_data)
+
