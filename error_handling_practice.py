@@ -10,52 +10,12 @@ from dis import UNKNOWN
 
 
 # Для Live Coding 2
-departments_sales = {
-    "Tech": 150000,
-    "Marketing": 0,
-    "Sales": 450000,
-    "HR": 0,
-    "Finance": 120000,
-    "Legal": 0,
-    "Operations": 85000,
-    "Customer Support": 25000
-}
-departments_employees = {
-    "Tech": 15,
-    "Marketing": 0,
-    "Sales": 30,
-    "HR": 0,
-    "Finance": 8,
-    "Legal": 0,
-    "Operations": 12,
-    "Customer Support": 5
-}
 
 # Для Guided Practice 2
-ad_campaigns = [
-    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
-    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
-    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
-    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
-    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
-    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
-    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
-    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
-]
+
 
 # Для Live Coding 3 та Guided Practice 3
-complex_data = [
-    {"client": "Alice Smith", "amount": "1200"},
-    {"client": "Bob", "amount": "400"},
-    {"client": "Charlie Brown", "amount": "N/A"},
-    {"client": "Diana Prince", "amount": "5500"},
-    {"client": "Eve", "amount": "Error"},
-    {"client": "Frank Castle", "amount": "800"},
-    {"client": "Grace", "amount": "150.50"},
-    {"client": "Hank Pym", "amount": "-"},
-    {"client": "Ivy", "amount": "3000"},
-    {"client": "Jack Reacher", "amount": "NULL"}
-]
+
 
 # Ваш код для завдань нижче:
 
@@ -99,11 +59,75 @@ clients_names = [
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
 
-surnames = []
+# surnames = []
+#
+# for name in clients_names:
+#     try:
+#         surnames.append(name.split(" ")[1])
+#     except IndexError:
+#         surnames.append("Unknown")
+# print(surnames)
 
-for name in clients_names:
+departments_sales = {
+    "Tech": 150000,
+    "Marketing": 0,
+    "Sales": 450000,
+    "HR": 0,
+    "Finance": 120000,
+    "Legal": 0,
+    "Operations": 85000,
+    "Customer Support": 25000
+}
+departments_employees = {
+    "Tech": 15,
+    "Marketing": 0,
+    "Sales": 30,
+    "HR": 0,
+    "Finance": 8,
+    "Legal": 0,
+    "Operations": 12,
+    "Customer Support": 5
+}
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_rev
+#         print(f"Average in {key} : {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} don't have employees")
+#         department_avg_salary[key] = 0
+#
+# print(department_avg_salary)
+
+ad_campaigns = [
+    {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
+    {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
+    {"campaign": "Winter Fest", "revenue": 100000, "cost": 25000},
+    {"campaign": "Organic Social", "revenue": 15000, "cost": 0},
+    {"campaign": "Email Blast", "revenue": 30000, "cost": 5000},
+    {"campaign": "Word of Mouth", "revenue": 8000, "cost": 0},
+    {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
+    {"campaign": "Partnership", "revenue": 5000, "cost": 0}
+]
+
+for campaign in ad_campaigns:
     try:
-        surnames.append(name.split(" ")[1])
-    except IndexError:
-        surnames.append("Unknown")
-print(surnames)
+        roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+        print(f"ROI of campaign {campaign['campaign']} is {roi}")
+    except ZeroDivisionError:
+        print(f"Cannot calculate ROI of campaign {campaign['campaign']}")
+
+complex_data = [
+    {"client": "Alice Smith", "amount": "1200"},
+    {"client": "Bob", "amount": "400"},
+    {"client": "Charlie Brown", "amount": "N/A"},
+    {"client": "Diana Prince", "amount": "5500"},
+    {"client": "Eve", "amount": "Error"},
+    {"client": "Frank Castle", "amount": "800"},
+    {"client": "Grace", "amount": "150.50"},
+    {"client": "Hank Pym", "amount": "-"},
+    {"client": "Ivy", "amount": "3000"},
+    {"client": "Jack Reacher", "amount": "NULL"}
+]
+
