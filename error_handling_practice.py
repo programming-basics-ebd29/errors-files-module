@@ -65,7 +65,7 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
-
+### Live Coding 1 ###
 total=0
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", ...
@@ -80,6 +80,8 @@ for tr in raw_transactions:
 
 print(total)
 
+### Guided Practice 1 ###
+
 lastnames=[]
 for client in clients_names:
     try:
@@ -88,6 +90,7 @@ for client in clients_names:
         lastnames.append("Unknown")
 print(lastnames)
 
+### Live Coding 2 ###
 chich={}
 for sale in departments_sales:
     try:
@@ -97,22 +100,35 @@ for sale in departments_sales:
         chich[sale]=0
 print(chich)
 
+### Guided Practice 2 ###
 kuk=[]
+plop={}
 for c in ad_campaigns:
     try:
         roi=(c['revenue']-c['cost'])/c['cost']
-        kuk.append(roi)
     except ZeroDivisionError:
-        kuk.append(0)
+        roi=0
+    finally:
+        plop['campaign'] = c['campaign']
+        plop['ROI'] = roi
+        kuk.append(plop)
+        plop = {}
 print(kuk)
 
+### Live Coding 3 ###
 for data in complex_data:
     try:
-        print(f"{data["client"]}: {int(data['amount'])}")
+        last_name=data["client"].split()[1]
+    except IndexError:
+        last_name = "No last name"
+
+    try:
+        print(f"{last_name}: {float(data['amount'])}")
     except Exception as e:
-        print(f"{data['client']}: {data['amount']}")
+        print(f"{last_name}: {data['amount']}")
+### Guided Practice 3 ###
     finally:
-        print("Опрацювання запису про клієнта завершено")
+        print(f"Опрацювання запису про клієнта {data['client']} завершено")
 
 
 
