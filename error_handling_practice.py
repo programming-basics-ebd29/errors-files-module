@@ -126,7 +126,6 @@ for d in complex_data:
     print(f"Опрацювання запису про клієнта {d['client']}  завершено")
 print(complex_data)
 
-#guided practice 3
 
 
 
