@@ -87,14 +87,24 @@ complex_data = [
 #     except IndexError:
 #         surnames_clients.append("Unknown")
 # print(surnames_clients)
+# import json
+# avg_revenue = {}
+# for r in departments_sales:
+#     try:
+#         avg= departments_sales[r]/departments_employees[r]
+#         avg_revenue[r] = round(avg)
+#     except ZeroDivisionError:
+#         print(f"Department {r} is empty")
+#         avg_revenue[r] = 0
+# print(json.dumps(avg_revenue, indent=2))
 import json
-avg_revenue = {}
-for r in departments_sales:
+roi_campaigns = []
+for ad in ad_campaigns:
     try:
-        avg= departments_sales[r]/departments_employees[r]
-        avg_revenue[r] = round(avg)
+        roi = (ad["revenue"] - ad["cost"])/ad["cost"]
+        roi_campaigns.append(roi)
     except ZeroDivisionError:
-        print(f"Department {r} is empty")
-        avg_revenue[r] = 0
-print(json.dumps(avg_revenue, indent=2))
+        roi = 0
+        roi_campaigns.append(roi)
+print(json.dumps(roi_campaigns, indent=2))
 
