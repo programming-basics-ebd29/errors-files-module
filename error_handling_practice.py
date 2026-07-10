@@ -1,7 +1,7 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
@@ -54,6 +54,19 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+
+average_departments_revenue = {}
+
+for r in departments_sales:
+    try:
+        avg = departments_sales[r]/departments_employees[r]
+        average_departments_revenue[r] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {r} doesn't have employees")
+        average_departments_revenue[r] = 0
+
+print(json.dumps(average_departments_revenue, indent=4))
+
 
 # Для Guided Practice 2
 ad_campaigns = [
