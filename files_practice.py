@@ -52,15 +52,25 @@ from logging import exception
 #     json.dump(bib,file,indent=4)
 
 ### Live Coding 3 ###
-data=[]
-try:
-    with open('files/secret_data.json','r') as file:
-        data = json.load(file)
-except Exception as e:
-    with open('output files/secret_data.json','w') as file:
-        json.dump(data,file)
+# data=[]
+# try:
+#     with open('files/secret_data.json','r') as file:
+#         data = json.load(file)
+# except Exception as e:
+#     with open('output files/secret_data.json','w') as file:
+#         json.dump(data,file)
+#
+### Guided Practice 3 ###
 
-
+files_to_check = ["transactions.csv", "users.json", "missing.csv", "clients.csv"]
+for file in files_to_check:
+    try:
+        with open(f'files/{file}','r') as life:
+            status='found'
+    except FileNotFoundError:
+        status = 'not found'
+    finally:
+        print(f"{file}: {status}")
 
 
 
