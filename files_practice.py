@@ -36,3 +36,13 @@ import json
 #     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
 #     writer.writeheader()
 #     writer.writerows(unsucc)
+
+with open("files/users.json", "r") as file:
+    users=json.load(file)
+    for u in users:
+        if u["balance"]>1000:
+            u["status"]="VIP"
+        else:
+            u["status"]="Regular"
+with open("output files/new_users.json", "w") as file:
+    json.dump(users, file, indent=4)
