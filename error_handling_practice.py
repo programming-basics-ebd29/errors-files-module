@@ -1,22 +1,73 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
+from dis import UNKNOWN
 
 # Для Live Coding 1
-raw_transactions = [
-    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
-    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
-]
+
 
 # Для Guided Practice 1
+
+
+# Для Live Coding 2
+
+# Для Guided Practice 2
+
+
+# Для Live Coding 3 та Guided Practice 3
+
+
+# Ваш код для завдань нижче:
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Division by zero is not possible")
+# except ValueError:
+#     print("Please enter a number")
+# finally:
+#     print("Thank you for using this program")
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["alice"])
+# except KeyError:
+#     print("Not Found")
+
+raw_transactions = [
+    "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL",
+    "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
+]
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction: {transaction} because it is not an integer.")
+#
+# print(f"Sum: {suma}")
+
 clients_names = [
-    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
-    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack", 
+    "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams",
+    "Frank", "Grace Kelly", "Hank", "Ivy Poison", "Jack",
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
 
-# Для Live Coding 2
+# surnames = []
+#
+# for name in clients_names:
+#     try:
+#         surnames.append(name.split(" ")[1])
+#     except IndexError:
+#         surnames.append("Unknown")
+# print(surnames)
+
 departments_sales = {
     "Tech": 150000,
     "Marketing": 0,
@@ -37,8 +88,18 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_rev
+#         print(f"Average in {key} : {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} don't have employees")
+#         department_avg_salary[key] = 0
+#
+# print(department_avg_salary)
 
-# Для Guided Practice 2
 ad_campaigns = [
     {"campaign": "Summer Sale", "revenue": 50000, "cost": 10000},
     {"campaign": "Free Promo", "revenue": 2000, "cost": 0},
@@ -49,8 +110,14 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+#
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#         print(f"ROI of campaign {campaign['campaign']} is {roi}")
+#     except ZeroDivisionError:
+#         print(f"Cannot calculate ROI of campaign {campaign['campaign']}")
 
-# Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
     {"client": "Bob", "amount": "400"},
@@ -64,4 +131,22 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
-# Ваш код для завдань нижче:
+simple_data = {}
+
+for client in complex_data:
+    try:
+        surname = client["client"].split(" ")[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"skipping {client['client']} because it has no surname")
+        continue
+    except ValueError:
+        print(f"skipping {client['client']} because it is broken")
+    except Exception as e:
+        print(f"unknown error: {e}")
+    finally:
+        print(f"Client {client['client']} processed")
+
+print(simple_data)
+
