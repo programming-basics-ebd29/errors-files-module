@@ -101,6 +101,19 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} no last name")
+        d["last name"] = "Unknown"
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has bad amount: {d['amount']}")
+        d["amount"] = 0
+print(json.dumps(complex_data, indent=3))
 
 # Ваш код для завдань нижче:
 statuses = {"Alice": "Active", "Bob": "Vacation"}
