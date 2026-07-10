@@ -44,13 +44,19 @@ import json
 #         users_new.append(user)
 # with open("files/users_new.json","w", encoding="utf-8") as file:
 #     json.dump(users_new, file, indent=4)
-users_updated = []
-with open("files/users_new.json","r", encoding="utf-8") as file:
-    users = json.load(file)
-    for user in users:
-        user["balance"] +=50
-        users_updated.append(user)
-with open("files/users_updated.json","w", encoding="utf-8") as file:
-    json.dump(users_updated, file, indent=4)
+# users_updated = []
+# with open("files/users_new.json","r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     for user in users:
+#         user["balance"] +=50
+#         users_updated.append(user)
+# with open("files/users_updated.json","w", encoding="utf-8") as file:
+#     json.dump(users_updated, file, indent=4)
 
-
+while True:
+    filename = input("Enter the file name: ")
+    try:
+        with open(f"'iles/{filename}", "r", encoding="utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("File not found")
