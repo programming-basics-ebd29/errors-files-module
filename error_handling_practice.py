@@ -87,6 +87,15 @@ for campaign in ad_campaigns:
         campaign_roi[campaign["campaign"]] = 0
         print(f"Campaign {campaign["campaign"]} has zero cost")
 print(json.dumps(campaign_roi, indent=4))
+
+
+for campaign in ad_campaigns:
+    try:
+        roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+    except ZeroDivisionError:
+        roi = 0
+    print(f"Campaign {campaign['campaign']}: {roi}")
+
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
     {"client": "Alice Smith", "amount": "1200"},
