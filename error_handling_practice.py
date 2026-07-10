@@ -78,23 +78,23 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
-campaign_roi = {}
-for campaign in ad_campaigns:
-    try:
-        roi = (campaign["revenue"] - campaign["cost"])/campaign["cost"]
-        campaign_roi[campaign["campaign"]] = round(roi, 2)
-    except ZeroDivisionError:
-        campaign_roi[campaign["campaign"]] = 0
-        print(f"Campaign {campaign["campaign"]} has zero cost")
-print(json.dumps(campaign_roi, indent=4))
-
-
-for campaign in ad_campaigns:
-    try:
-        roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
-    except ZeroDivisionError:
-        roi = 0
-    print(f"Campaign {campaign['campaign']}: {roi}")
+# campaign_roi = {}
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"])/campaign["cost"]
+#         campaign_roi[campaign["campaign"]] = round(roi, 2)
+#     except ZeroDivisionError:
+#         campaign_roi[campaign["campaign"]] = 0
+#         print(f"Campaign {campaign["campaign"]} has zero cost")
+# print(json.dumps(campaign_roi, indent=4))
+#
+#
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#     except ZeroDivisionError:
+#         roi = 0
+#     print(f"Campaign {campaign['campaign']}: {roi}")
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
@@ -110,4 +110,19 @@ complex_data = [
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
 
-# Ваш код для завдань нижче:
+for data in complex_data:
+    try:
+        last_name = data["client"].split()[1]
+        data["last_name"] = last_name
+    except IndexError:
+        print(f"Client {data['client']} has no last name")
+        data["last_name"] = "Unknown"
+    try:
+        data["amount"] = float(data["amount"])
+    except ValueError:
+        print(f"Amount {data['amount']} has bad amount: {data['amount']}")
+        data["amount"] = 0
+print(json.dumps(complex_data, indent=4))
+
+
+
