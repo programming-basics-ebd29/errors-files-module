@@ -8,14 +8,14 @@ raw_transactions = [
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
 
-total =0
-for trans in raw_transactions:
-    try:
-        float_trans = float(trans)
-        total += float_trans
-    except ValueError:
-        print(f"Encountered invalid transaction")
-print(total)
+# total =0
+# for trans in raw_transactions:
+#     try:
+#         float_trans = float(trans)
+#         total += float_trans
+#     except ValueError:
+#         print(f"Encountered invalid transaction")
+# print(total)
 
 # Для Guided Practice 1
 clients_names = [
@@ -24,6 +24,15 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+last_names = []
+for client in clients_names:
+    try:
+        last_name = client.split()[1]
+        last_names.append(last_name)
+    except IndexError:
+        last_names.append("Unknown")
+print(last_names)
+
 
 # Для Live Coding 2
 departments_sales = {
