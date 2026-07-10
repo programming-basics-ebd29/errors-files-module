@@ -100,14 +100,27 @@ complex_data = [
 #
 
 # (revenue - cost) / cost
-ROI_comp={}
-for i in ad_campaigns:
-    try:
-        ROI=(i["revenue"]-i["cost"])/i["cost"]
-        ROI_comp[i["campaign"]]=ROI
-    except ZeroDivisionError:
-        print("Division by 0")
-        ROI=0
-        ROI_comp[i["campaign"]]=0
-print(ROI_comp)
+# ROI_comp={}
+# for i in ad_campaigns:
+#     try:
+#         ROI=(i["revenue"]-i["cost"])/i["cost"]
+#         ROI_comp[i["campaign"]]=ROI
+#     except ZeroDivisionError:
+#         print("Division by 0")
+#         ROI=0
+#         ROI_comp[i["campaign"]]=0
+# print(ROI_comp)
 
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last_name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} no last name")
+        d["last_name"] = "Unknown"
+    try:
+        d["amount"]=float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has bad amount {d['amount']}")
+        d["amount"] = 0
+print(json.dumps(complex_data, indent=2))
