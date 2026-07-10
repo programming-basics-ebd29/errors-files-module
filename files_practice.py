@@ -34,3 +34,15 @@ with open("output_files/failed.csv", "w", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=["id","amount","category","status"])
     writer.writeheader()
     writer.writerows(failed_transactions)
+
+with open("files/users.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
+    for user in data:
+        if user["balance"] > 1000:
+            user["status"] = "VIP"
+        else:
+            user["status"] = "Regular"
+
+with open("files/new_users", "w", encoding="utf-8") as file:
+    json.dump(data, file , indent=4)
+
