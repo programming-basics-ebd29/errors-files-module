@@ -65,3 +65,9 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+#WarmUp1
+statuses = {"Alice": "Active", "Bob": "Vacation"}
+try:
+    print(statuses["Charlie"])
+except KeyError:
+    print('ХІХІХІХ хахахахха німа Чарлі, всьо')
