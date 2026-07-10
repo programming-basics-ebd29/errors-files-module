@@ -1,12 +1,20 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
+total = 0
+for t in raw_transactions:
+    try:
+        int_t = float(t)
+        total += int_t
+    except ValueError:
+        print(f"Encountered an invalid transaction")
+print(total)
 
 # Для Guided Practice 1
 clients_names = [
@@ -15,6 +23,15 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
+surname = []
+for i in clients_names:
+    try:
+        last_name = i.split()[1]
+        surname.append(last_name)
+    except IndexError:
+        surname.append("Unknown")
+print(surname)
+
 
 # Для Live Coding 2
 departments_sales = {
@@ -37,6 +54,15 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+avg_revenue = {}
+for r in departments_sales:
+    try:
+        avg = departments_sales[r] / departments_employees[r]
+        avg_revenue[r] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {r} is empty")
+        avg_revenue[r] = 0
+    print(json.dumps(avg_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
@@ -49,6 +75,18 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+roi_list = []
+for add in ad_campaigns:
+    revenue = add["revenue"]
+    cost = add["cost"]
+    try:
+        roi = (revenue-cost)/cost
+    except ZeroDivisionError:
+        roi = 0
+    roi_list.append({"campaign": add["campaign"], "roi": roi})
+    for r in roi_list:
+        print(f"{r["campaign"]}, {r["roi"]}")
+
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
@@ -63,5 +101,37 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
+for d in complex_data:
+    try:
+        last_name = d["client"].split()[1]
+        d["last name"] = last_name
+    except IndexError:
+        print(f"Client {d['client']} no last name")
+        d["last name"] = "Unknown"
+    try:
+        d["amount"] = float(d["amount"])
+    except ValueError:
+        print(f"Client {d['client']} has bad amount: {d['amount']}")
+        d["amount"] = 0
+    finally:
+        print("-"*50)
+        print(f"Опрацювання запису про клієнта {d['client']} завершено")
 
 # Ваш код для завдань нижче:
+statuses = {"Alice": "Active", "Bob": "Vacation"}
+try:
+    print(statuses["Charlie"])
+except KeyError:
+    print("Charlie is not in statuses")
+
+revenues = [1000, 2000, "N/A", 3000]
+total = 0
+
+for rev in revenues:
+    try:
+        total += int(rev)
+    except:
+        print("Encountered an invalid revenue")
+
+print("Загальний дохід:", total)
+
