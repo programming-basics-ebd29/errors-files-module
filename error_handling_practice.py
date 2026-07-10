@@ -101,3 +101,16 @@ complex_data = [
 #         print(f"Skipped transaction: {transaction}, because it is Value Error")
 #
 # print(f"Suma: {suma}")
+
+
+
+# surnames = []
+#
+# for name in clients_names:
+#     try:
+#         surname = name.split()[1]
+#         surnames.append(surname)
+#     except IndexError:
+#         surnames.append("Unknown")
+#
+# print(surnames)
