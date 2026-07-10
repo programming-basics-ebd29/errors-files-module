@@ -121,9 +121,24 @@ raw_transactions = [
 #
 # print(dep_average_sales)
 
-for statistic in ad_campaigns:
+# for statistic in ad_campaigns:
+#     try:
+#         roi = (statistic["revenue"] - statistic["cost"]) / statistic["cost"]
+#         print(f"ROI for {statistic["campaign"]}: {roi}")
+#     except ZeroDivisionError:
+#         print(f"Campaign {statistic["campaign"]} has no cost")
+
+simple_data = {}
+for client in complex_data:
     try:
-        roi = (statistic["revenue"] - statistic["cost"]) / statistic["cost"]
-        print(f"ROI for {statistic["campaign"]}: {roi}")
-    except ZeroDivisionError:
-        print(f"Campaign {statistic["campaign"]} has no cost")
+        surname = client["client"].split(" ")[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client["client"]} because they do not have surname")
+    except ValueError:
+        print(f"Skipping {client["client"]} because transaction is not given")
+    except Exception as e:
+        print(f"Unknown error {e}")
+print(simple_data)
+
