@@ -65,3 +65,42 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+
+# try:
+#     a = int(input("Enter the first number: "))
+#     b = int(input("Enter the second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("undefined")
+# except ValueError:
+#     print("the invalid entry")
+# finally:
+#     print("End of the program")
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+# print(statuses.get("Alice", "N/A"))
+# print(statuses.get("Anna", "N/A"))
+# try:
+#     print(statuses["Anna"])
+# except KeyError:
+#     print("N/A")
+
+#
+# suma = 0
+# for x in raw_transactions:
+#     try:
+#         suma += float(x)
+#     except ValueError:
+#         pass
+# print(suma)
+
+# print("Bon".split(" "))
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("unknown")
+# print(surname)
