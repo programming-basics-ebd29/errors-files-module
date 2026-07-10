@@ -108,41 +108,51 @@ total = 0
 #
 # for d in complex_data:
 #     try:
-#         last_name = d["client"].split()[1]
-#         d["last_name"] = last_name
-#     except IndexError:
-#         print(f"Client {d['client']} no last name")
-#         d["last_name"] = "Unknown"
-#     try:
-#         d["amount"]=float(d["amount"])
-#     except ValueError:
-#         print(f"Client {d['client']} has bad amount {d['amount']}")
-#         d["amount"] = 0
-# print(json.dumps(complex_data, indent=2))
+# #         last_name = d["client"].split()[1]
+# #         d["last_name"] = last_name
+# #     except IndexError:
+# #         print(f"Client {d['client']} no last name")
+# #         d["last_name"] = "Unknown"
+# #     try:
+# #         d["amount"]=float(d["amount"])
+# #     except ValueError:
+# #         print(f"Client {d['client']} has bad amount {d['amount']}")
+# #         d["amount"] = 0
+# # print(json.dumps(complex_data, indent=2))
+#
+# suma=0
+# succ=[]
+# with open("files/transactions.csv", "r", encoding="utf-8") as file:
+#     reader = csv.DictReader(file)
+#     for row in reader:
+#         try:
+#             suma+=float(row["amount"])
+#             succ.append(row)
+#         except ValueError:
+#             continue
+# with open("output files/sf.csv", "w") as file:
+#     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+#     writer.writeheader()
+#     writer.writerows(succ)
+# print(suma)
+#
+# unsucc=[]
+# with open("files/transactions.csv", "r", encoding="utf-8") as file:
+#     reader = csv.DictReader(file)
+#     for row in reader:
+#         if row["status"] == "failed":
+#             unsucc.append(row)
+# with open("output files/unsucc.csv", "w") as file:
+#     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+#     writer.writeheader()
+#     writer.writerows(unsucc)
 
-suma=0
-succ=[]
-with open("files/transactions.csv", "r", encoding="utf-8") as file:
-    reader = csv.DictReader(file)
-    for row in reader:
-        try:
-            suma+=float(row["amount"])
-            succ.append(row)
-        except ValueError:
-            continue
-with open("output files/sf.csv", "w") as file:
-    writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
-    writer.writeheader()
-    writer.writerows(succ)
-print(suma)
-
-unsucc=[]
-with open("files/transactions.csv", "r", encoding="utf-8") as file:
-    reader = csv.DictReader(file)
-    for row in reader:
-        if row["status"] == "failed":
-            unsucc.append(row)
-with open("output files/unsucc.csv", "w") as file:
-    writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
-    writer.writeheader()
-    writer.writerows(unsucc)
+with open("files/users.json", "r") as file:
+    users=json.load(file)
+    for u in users:
+        if u["balance"]>1000:
+            u["status"]="VIP"
+        else:
+            u["status"]="Regular"
+with open("output files/new_users.json", "w") as file:
+    json.dump(users, file, indent=4)
