@@ -1,7 +1,7 @@
 # ==========================================
 # ДАНІ ДЛЯ ПРАКТИКИ З ОБРОБКИ ПОМИЛОК
 # ==========================================
-
+import json
 # Для Live Coding 1
 raw_transactions = [
     "1500", "200", "N/A", "450", "Cancel", "3000", "120.50", "ERROR", "800", "NULL", 
@@ -24,14 +24,14 @@ clients_names = [
     "Karen Page", "Leo", "Mona Lisa", "Ned", "Olivia Pope",
     "Paul", "Quinn Fabray", "Rachel", "Steve Rogers", "Tony"
 ]
-last_names = []
-for client in clients_names:
-    try:
-        last_name = client.split()[1]
-        last_names.append(last_name)
-    except IndexError:
-        last_names.append("Unknown")
-print(last_names)
+# last_names = []
+# for client in clients_names:
+#     try:
+#         last_name = client.split()[1]
+#         last_names.append(last_name)
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
 
 
 # Для Live Coding 2
@@ -55,6 +55,17 @@ departments_employees = {
     "Operations": 12,
     "Customer Support": 5
 }
+
+avg_revenue = {}
+
+for dep in departments_sales:
+    try:
+        avg = departments_sales[dep] / departments_employees[dep]
+        avg_revenue[dep] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {dep} has zero employees")
+        avg_revenue[dep] = 0
+print(json.dumps(avg_revenue, indent=4))
 
 # Для Guided Practice 2
 ad_campaigns = [
