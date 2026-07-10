@@ -89,3 +89,15 @@ complex_data = [
 #     print(statuses["alice"])
 # except KeyError:
 #     print("Non found")
+
+
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction: {transaction}, because it is Value Error")
+#
+# print(f"Suma: {suma}")
