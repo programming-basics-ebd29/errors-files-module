@@ -14,15 +14,18 @@ complex_data = [
 import json
 for client in complex_data:
     try:
-        client["client"] = client["client"].split()[1]
+        last_name = client["client"].split()[1]
+        client["last_name"] = last_name
     except IndexError:
         print(f"CLient {client['client']} has no last name")
-        client["client"] = "Unknown"
+        client["last_name"] = "Unknown"
     try:
         client["amount"] = float(client["amount"])
     except ValueError:
         print(f"Client {client["client"]} has no amount")
         client["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {client['client']} пройшло успішно")
 
     print(json.dumps(complex_data, indent=4))
 
