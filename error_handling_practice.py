@@ -79,11 +79,22 @@ complex_data = [
 # print(total)
 
 
-last_names=[]
-for n in clients_names:
+# last_names=[]
+# for n in clients_names:
+#     try:
+#         last_name=n.split()[1]
+#         last_names.append(last_name)
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+
+average_revenue_depart={}
+for sales in departments_sales:
     try:
-        last_name=n.split()[1]
-        last_names.append(last_name)
-    except IndexError:
-        last_names.append("Unknown")
-print(last_names)
+        avg=round(departments_sales[sales]/departments_employees[sales],2)
+        average_revenue_depart[sales]=avg
+    except ZeroDivisionError:
+        print(f"Department {sales} doesnt have employees")
+        average_revenue_depart[sales]=0
+print(average_revenue_depart)
+
