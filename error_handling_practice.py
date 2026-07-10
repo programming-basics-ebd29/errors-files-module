@@ -97,11 +97,49 @@ complex_data = [
 #         print(f"Skipped transaction: {transaction}")
 #
 # print(f"Suma: {suma}")
+#
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("unknown")
+# print(surname)
+#
+# department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         department_avg_salary[key] = avg_rev
+#         print(f"Average in {key}: {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} dont have employees")
+#         department_avg_salary[key] = 0
+#
+# print(department_avg_salary)
+#
+# results = []
+# for c in ad_campaigns:
+#       try:
+#           roi = (c["revenue"] - c["cost"]) / c["cost"]
+#       except ZeroDivisionError:
+#           roi = 0
+#       results.append({"campaign": c["campaign"], "roi": roi})
+#       print(f'{c["campaign"]:<14} ROI = {roi:.2f} ({roi*100:.0f}%)')
+# print(results)
 
-surname = []
-for client in clients_names:
+simple_data = {}
+for client in complex_data:
     try:
-        surname.append(client.split(" ")[1])
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
     except IndexError:
-        surname.append("unknown")
-print(surname)
+        print(f"skipping {client['client']}")
+        continue
+    except ValueError:
+        print(f"skipping {client['client']}")
+    except Exception as e:
+        print(f"Unknown error {e}")
+
+print(simple_data)
