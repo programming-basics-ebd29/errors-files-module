@@ -65,3 +65,96 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+# try:
+#
+#     a= int(input("Enter the first number: "))
+#     b= int(input("Enter the second number: "))
+#     print(a/b)
+# except ZeroDivisionError:
+#     print("Не можа ділити на 0")
+# except ValueError:
+#     print("Число, а не букви!")
+# finally:
+#     print("Дякуємо що скористались калькулятором")
+
+
+# devided = a/b
+# print(devided)
+
+
+# statuses = {"Alice": "Active", "Bob": "Vacation"}
+#
+# try:
+#     print(statuses["alice"])
+# except KeyError:
+#     print("Non found")
+
+
+
+# suma = 0
+# for transaction in raw_transactions:
+#     try:
+#         transaction = float(transaction)
+#         suma += transaction
+#     except ValueError:
+#         print(f"Skipped transaction: {transaction}, because it is Value Error")
+#
+# print(f"Suma: {suma}")
+
+
+
+# surnames = []
+#
+# for name in clients_names:
+#     try:
+#         surname = name.split()[1]
+#         surnames.append(surname)
+#     except IndexError:
+#         surnames.append("Unknown")
+#
+# print(surnames)
+
+
+
+# average_income = {}
+#
+# for department in departments_sales:
+#     try:
+#         average = departments_sales[department] / departments_employees[department]
+#         average_income[department] = average
+#     except ZeroDivisionError:
+#         average_income[department] = 0
+#
+# print(average_income)
+
+
+
+
+# roi_results = []
+#
+# for campaign in ad_campaigns:
+#     try:
+#         roi = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#     except ZeroDivisionError:
+#         roi = 0
+#
+#     roi_results.append(roi)
+#     print(f"{campaign['campaign']}: ROI = {roi}")
+
+
+simple_data = {}
+for client in complex_data:
+    try:
+        surname = client["client"].split()[1]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"Skipping {client['client']}")
+        continue
+    except ValueError:
+        print(f"Skipping {client['client']}")
+    except Exeption as e:
+        print(f"Unknown error {e}")
+
+print(simple_data)
