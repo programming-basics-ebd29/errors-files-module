@@ -65,3 +65,19 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+
+try:
+
+    a= int(input("Enter the first number: "))
+    b= int(input("Enter the second number: "))
+    print(a/b)
+except ZeroDivisionError:
+    print("Не можа ділити на 0")
+except ValueError:
+    print("Число, а не букви!")
+finally:
+    print("Дякуємо що скористались калькулятором")
+
+
+# devided = a/b
+# print(devided)
