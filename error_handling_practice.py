@@ -109,14 +109,21 @@ raw_transactions = [
 #
 # print(surname)
 
-dep_average_sales = {}
-for key in departments_sales:
-    try:
-        avg_rev = departments_sales[key] / departments_employees[key]
-        dep_average_sales[key] = avg_rev
-        print(f"Average in {key}: {avg_rev}")
-    except ZeroDivisionError:
-        print(f"Department {key} is empty")
-        dep_average_sales[key] = 0
+# dep_average_sales = {}
+# for key in departments_sales:
+#     try:
+#         avg_rev = departments_sales[key] / departments_employees[key]
+#         dep_average_sales[key] = avg_rev
+#         print(f"Average in {key}: {avg_rev}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} is empty")
+#         dep_average_sales[key] = 0
+#
+# print(dep_average_sales)
 
-print(dep_average_sales)
+for statistic in ad_campaigns:
+    try:
+        roi = (statistic["revenue"] - statistic["cost"]) / statistic["cost"]
+        print(f"ROI for {statistic["campaign"]}: {roi}")
+    except ZeroDivisionError:
+        print(f"Campaign {statistic["campaign"]} has no cost")
