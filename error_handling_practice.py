@@ -100,3 +100,25 @@ complex_data = [
 #         surname.append("Unknown")
 # print(surname)
 
+# departments_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_salary = departments_sales[key]/departments_employees[key]
+#         department_avg_salary[key] = avg_salary
+#         print(f"Average in {key} : {avg_salary}")
+#     except ZeroDivisionError:
+#         print(f"Department {key} don`t have employees")
+#         departments_avg_salary[key] = 0
+# print(departments_avg_salary)
+
+# ROI_results = []
+# for campaign in ad_campaigns:
+#     try:
+#         ROI = (campaign["revenue"] - campaign["cost"]) / campaign["cost"]
+#     except ZeroDivisionError:
+#         ROI = 0
+#     ROI_results.append(ROI)
+#     print(f"{campaign["campaign"]}: ROI = {ROI}")
+
+
+
