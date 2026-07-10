@@ -36,7 +36,6 @@ with open("output/failed_transaction.output.csv", "w", encoding="utf-8", newline
 new_list=[]
 with open("files/users.json", "r", encoding="utf-8") as file:
     for a in json.load(file):
-        a["balance"]=float(a["balance"]+50)
         if a["balance"]>=1000:
             a["status"]="VIP"
             new_list.append(a)
@@ -45,3 +44,13 @@ with open("files/users.json", "r", encoding="utf-8") as file:
             new_list.append(a)
 with open("output/output_1.json", "w", encoding="utf-8") as file:
     json.dump(new_list, file, indent=4)
+
+
+new1_list=[]
+with open("files/users.json", "r", encoding="utf-8") as file:
+    for a in json.load(file):
+        a["balance"]=float(a["balance"])+50
+        new1_list.append(a)
+with open("output/output_2.json", "w", encoding="utf-8") as file:
+    json.dump(new1_list, file, indent=4)
+
