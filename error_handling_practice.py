@@ -127,19 +127,19 @@ complex_data = [
 #       results.append({"campaign": c["campaign"], "roi": roi})
 #       print(f'{c["campaign"]:<14} ROI = {roi:.2f} ({roi*100:.0f}%)')
 # print(results)
-
-simple_data = {}
-for client in complex_data:
-    try:
-        surname = client["client"].split()[1]
-        transaction = int(client["amount"])
-        simple_data[surname] = transaction
-    except IndexError:
-        print(f"skipping {client['client']}")
-        continue
-    except ValueError:
-        print(f"skipping {client['client']}")
-    except Exception as e:
-        print(f"Unknown error {e}")
-
-print(simple_data)
+#
+# simple_data = {}
+# for client in complex_data:
+#     try:
+#         surname = client["client"].split()[1]
+#         transaction = int(client["amount"])
+#         simple_data[surname] = transaction
+#     except IndexError:
+#         print(f"skipping {client['client']}")
+#         continue
+#     except ValueError:
+#         print(f"skipping {client['client']}")
+#     except Exception as e:
+#         print(f"Unknown error {e}")
+#
+# print(simple_data)
