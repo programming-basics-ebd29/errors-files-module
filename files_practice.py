@@ -16,4 +16,3 @@ with open("outputfiles/st.csv", "w") as file:
     writer.writerows(succ)
 
 print(f"Total is: {suma}$")
-
