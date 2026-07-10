@@ -32,7 +32,7 @@ import json
 #     for row in reader:
 #         if row["status"] == "failed":
 #             unsucc.append(row)
-# with open("output files/unsucc.csv", "w") as file:
+# with open("output files/unsucc.csv", "w", newline="") as file:
 #     writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
 #     writer.writeheader()
 #     writer.writerows(unsucc)
