@@ -79,11 +79,32 @@ complex_data = [
 #         print("Invalid transaction", t)
 # print(total)
 
-last_names=[]
-for name in clients_names:
+# last_names=[]
+# for name in clients_names:
+#     try:
+#         ln=name.split()
+#         last_names.append(ln[1])
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+
+revenues = [1000, 2000, "500", 3000]
+total = 0
+
+for rev in revenues:
     try:
-        ln=name.split()
-        last_names.append(ln[1])
-    except IndexError:
-        last_names.append("Unknown")
-print(last_names)
+        total += int(rev)
+    except:
+        print(f"ERROR: invalid value {rev}")
+
+print("Загальний дохід:", total)
+
+
+total_revenue = 50000
+clients_count = 0
+
+try:
+    average = total_revenue / clients_count
+    print("Середній дохід:", average)
+except Exception as e:
+    print("ERROR:", e)
