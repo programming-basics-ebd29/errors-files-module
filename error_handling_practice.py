@@ -97,14 +97,20 @@ raw_transactions = [
 #         chich[sale]=0
 # print(chich)
 
-kuk=[]
-for c in ad_campaigns:
+# kuk=[]
+# for c in ad_campaigns:
+#     try:
+#         roi=(c['revenue']-c['cost'])/c['cost']
+#         kuk.append(roi)
+#     except ZeroDivisionError:
+#         kuk.append(0)
+# print(kuk)
+
+for data in complex_data:
     try:
-        roi=(c['revenue']-c['cost'])/c['cost']
-        kuk.append(roi)
-    except ZeroDivisionError:
-        kuk.append(0)
-print(kuk)
+        print(f"{data["client"]}: {int(data['amount'])}")
+    except Exception as e:
+        print(f"{data['client']}: {data['amount']}")
 
 
 
