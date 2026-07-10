@@ -159,7 +159,19 @@ complex_data = [
     {"client": "Ivy", "amount": "3000"},
     {"client": "Jack Reacher", "amount": "NULL"}
 ]
-
+simple_data = {}
 for client in complex_data:
     try:
+        surname = client["client".split()[1]]
+        transaction = int(client["amount"])
+        simple_data[surname] = transaction
+    except IndexError:
+        print(f"{client['client']} is skiped (No surname)")
+        continue
+    except ValueError:
+        print(f"{client['client']} is skiped (Broken)")
+        continue
+    except Exception as e:
+        print("Unknown Error")
+print(simple_data)
 
