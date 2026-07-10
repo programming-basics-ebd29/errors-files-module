@@ -74,3 +74,11 @@ for t in raw_transactions:
         print("Encountered invalid transaction")
 print(total)
 
+surnames=[]
+for client in clients_names:
+    try:
+        name, surname = client.split(" ")
+        surnames.append(surname)
+    except ValueError:
+        surnames.append("Unknown")
+print(surnames)
