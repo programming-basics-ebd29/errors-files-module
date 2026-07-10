@@ -117,6 +117,7 @@ for c in complex_data:
         c["amount"] = float(c["amount"])
     except ValueError:
         c["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {c['client']} завершено")
 print(json.dumps(complex_data, indent=2))
-
 
