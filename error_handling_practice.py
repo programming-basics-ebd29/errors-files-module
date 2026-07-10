@@ -100,11 +100,23 @@ raw_transactions = [
 #
 # print(f"СУМА: {suma}")
 
-surname = []
-for client in clients_names:
-    try:
-        surname.append(client.split(" ")[1])
-    except IndexError:
-        surname.append("Unknown")
+# surname = []
+# for client in clients_names:
+#     try:
+#         surname.append(client.split(" ")[1])
+#     except IndexError:
+#         surname.append("Unknown")
+#
+# print(surname)
 
-print(surname)
+dep_average_sales = {}
+for key in departments_sales:
+    try:
+        avg_rev = departments_sales[key] / departments_employees[key]
+        dep_average_sales[key] = avg_rev
+        print(f"Average in {key}: {avg_rev}")
+    except ZeroDivisionError:
+        print(f"Department {key} is empty")
+        dep_average_sales[key] = 0
+
+print(dep_average_sales)
