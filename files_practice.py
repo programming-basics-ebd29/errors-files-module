@@ -19,3 +19,4 @@ with open("output_files/st.csv", "w", newline= "") as file:
     writer = csv.DictWriter(file,fieldnames=["id","amount","category", "status"])
     writer.writeheader()
     writer.writerows(succ)
+print(suma)
