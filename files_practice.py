@@ -43,48 +43,58 @@ import time
 #     writer.writeheader()
 #     writer.writerows(invalid_transactions)
 
-users_new = []
-with open("files/users.json", "r", encoding="utf-8") as file:
-    users = json.load(file)
+# users_new = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#
+#     for user in users:
+#         if user["balance"] > 1000:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "VIP"
+#             })
+#         else:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": "regular"
+#             })
+#
+# print(users_new)
+#
+# with open("files/users_updated.json", "w", encoding="utf-8") as file:
+#     json.dump(users_new, file, indent=4)
+#
+# new_file = []
+# with open("files/users_updated.json", "r", encoding="utf-8") as file:
+#     users_updated = json.load(file)
+#
+#     for user in users_updated:
+#         if user["balance"] > 1000:
+#             new_file.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"] + 50,
+#                 "status": "VIP"
+#             })
+#         else:
+#             new_file.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"] + 50,
+#                 "status": "regular"
+#             })
+# print(new_file)
+# with open("files/new_file.json", "w", encoding="utf-8") as file:
+#     json.dump(new_file, file, indent=4)
 
-    for user in users:
-        if user["balance"] > 1000:
-            users_new.append({
-                "id": user["id"],
-                "balance": user["balance"],
-                "status": "VIP"
-            })
-        else:
-            users_new.append({
-                "id": user["id"],
-                "balance": user["balance"],
-                "status": "regular"
-            })
+filename = input("Enter the file to search: ")
+while True:
+    try:
+        with open(f"files/{filename}", 'r', encoding="utf-8") as file:
+            print(file.readlines())
+    except FileNotFoundError:
+        print("File not found")
+        break
 
-print(users_new)
-
-with open("files/users_updated.json", "w", encoding="utf-8") as file:
-    json.dump(users_new, file, indent=4)
-
-new_file = []
-with open("files/users_updated.json", "r", encoding="utf-8") as file:
-    users_updated = json.load(file)
-
-    for user in users_updated:
-        if user["balance"] > 1000:
-            new_file.append({
-                "id": user["id"],
-                "balance": user["balance"] + 50,
-                "status": "VIP"
-            })
-        else:
-            new_file.append({
-                "id": user["id"],
-                "balance": user["balance"] + 50,
-                "status": "regular"
-            })
-print(new_file)
-with open("files/new_file.json", "w", encoding="utf-8") as file:
-    json.dump(new_file, file, indent=4)
 
 
