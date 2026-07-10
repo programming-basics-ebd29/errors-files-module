@@ -39,3 +39,31 @@ import json
 #     writer.writeheader()
 #     writer.writerows(errortransactions)
 
+# users_new = []
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     print(users)
+#     users_new = [user for user in users]
+#     for user in users:
+#         if user["balance"] > 1000:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": user "VIP"})
+#         else:
+#             users_new.append({
+#                 "id": user["id"],
+#                 "balance": user["balance"],
+#                 "status": user "regular"})
+# with open("files/users_updated.json", "w", encoding="utf-8") as file:
+#     json.dump(users_new, file)
+#
+# with open("files/users.json", "r", encoding="utf-8") as file:
+#     users = json.load(file)
+#     for user in users:
+#         user["balance"] += 50
+#
+# with open("files/users_bonus.json", "w", encoding="utf-8") as file:
+#     json.dump(users, file, indent=4, ensure_ascii=False)
+
+
