@@ -8,6 +8,16 @@ raw_transactions = [
     "50.25", "999", "-", "2500", "10", "Empty", "350", "15.99", "Failed", "4200"
 ]
 
+
+total = 0
+
+for t in raw_transactions:
+    try:
+        int_t = float(t)
+        total += int_t
+    except ValueError:
+        print(f"Encountered invalid transaction")
+print(total)
 # Для Guided Practice 1
 clients_names = [
     "Alice Smith", "Bob", "Charlie Brown", "Diana", "Eve Adams", 
