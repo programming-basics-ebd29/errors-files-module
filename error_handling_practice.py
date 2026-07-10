@@ -135,3 +135,14 @@ with open("output files/sf.csv", "w") as file:
     writer.writeheader()
     writer.writerows(succ)
 print(suma)
+
+unsucc=[]
+with open("files/transactions.csv", "r", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        if row["status"] == "failed":
+            unsucc.append(row)
+with open("output files/unsucc.csv", "w") as file:
+    writer =csv.DictWriter(file, fieldnames=['id', 'amount', 'category', 'status'])
+    writer.writeheader()
+    writer.writerows(unsucc)
