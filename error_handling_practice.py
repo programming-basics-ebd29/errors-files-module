@@ -117,6 +117,8 @@ for client in complex_data:
     try:
         client["amount"]=float(client["amount"])
     except ValueError:
-        print(f"Client{client['amount']} has bad amount")
+        print(f"Client{client['client']} has bad amount")
         client["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {client["client"]} завершено")
 print(json.dumps(complex_data, indent=4))
