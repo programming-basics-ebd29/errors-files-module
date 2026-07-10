@@ -27,3 +27,24 @@ import json
 #     writer.writerows(valid_transactions)
 
 
+
+# import csv
+#
+# failed_transactions = []
+#
+# with open("files/transactions.csv", "r", encoding="utf-8") as file:
+#     reader = csv.DictReader(file)
+#
+#     for row in reader:
+#         if row["status"].strip().lower() == "unset":
+#             failed_transactions.append(row)
+#
+# with open("files/failed_transactions.csv", "w", encoding="utf-8", newline="") as file:
+#     writer = csv.DictWriter(
+#         file,
+#         fieldnames=failed_transactions[0].keys()
+#     )
+#
+#     writer.writeheader()
+#     writer.writerows(failed_transactions)
+
