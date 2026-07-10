@@ -92,12 +92,31 @@ complex_data = [
 #         print("Error")
 # print(sum)
 
-last_names =[]
-for name in clients_names:
-    try:
-        name = name.split()
-        last_names.append(name[1])
-    except IndexError:
-        last_names.append("Unknown")
-print(last_names)
+# last_names =[]
+# for name in clients_names:
+#     try:
+#         name = name.split()
+#         last_names.append(name[1])
+#     except IndexError:
+#         last_names.append("Unknown")
+# print(last_names)
+department_avg_salary = {}
+# for key in departments_sales:
+#     try:
+#         avg_sales = departments_sales[key]/departments_employees[key]
+#         department_avg_salary[key] = avg_sales
+#         print(f"average sales in {key}: {avg_sales}")
+#     except ZeroDivisionError:
+#         print(f"average sales in {key}: 0")
+#         department_avg_salary[key] = 0
+# print(department_avg_salary)
 
+roi_ad = {}
+for ad in ad_campaigns:
+    try:
+        roi =(ad["revenue"]-ad["cost"])/ad["cost"]
+        roi_ad[ad["campaign"]] = roi
+    except ZeroDivisionError:
+        roi = 0
+        roi_ad[ad["campaign"]] = roi
+print(roi_ad)
