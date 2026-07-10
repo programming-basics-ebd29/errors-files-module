@@ -86,3 +86,19 @@ for i in clients_names:
     except IndexError:
         lastnames.append("Unknown")
 print(lastnames)
+
+#3
+import json
+
+
+avr_revenue = {}
+for i in departments_sales:
+    try:
+        avg = departments_sales[i] / departments_employees[i]
+        avr_revenue[i] = avg
+    except ZeroDivisionError:
+        print(f"Department {i} has zero employees")
+        avr_revenue[i] = 0
+print(avr_revenue)
+print(json.dumps(avr_revenue, indent = 2))
+
