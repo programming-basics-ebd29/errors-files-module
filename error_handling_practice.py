@@ -85,3 +85,13 @@ for c in clients_names:
 print(lastnames)
 
 
+avg_revenue = {}
+for d in departments_sales:
+    try:
+        avg += departments_sales[d]/departments_employees[d]
+        avg_revenue[d] = round(avg, 2)
+    except ZeroDivisionError:
+        print(f"Department {d} has no employees")
+        avg_revenue[d] = 0
+
+
