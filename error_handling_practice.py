@@ -98,14 +98,54 @@ complex_data = [
 # ]
 #
 #
-lastnames = []
-for name in clients_names:
+# lastnames = []
+# for name in clients_names:
+#     try:
+#         last_name = name.split()[1]
+#         lastnames.append(last_name)
+#     except IndexError:
+#         lastnames.append("Unknown")
+# print(lastnames)
+
+
+departments_sales = {
+    "Tech": 150000,
+    "Marketing": 0,
+    "Sales": 450000,
+    "HR": 0,
+    "Finance": 120000,
+    "Legal": 0,
+    "Operations": 85000,
+    "Customer Support": 25000
+}
+departments_employees = {
+    "Tech": 15,
+    "Marketing": 0,
+    "Sales": 30,
+    "HR": 0,
+    "Finance": 8,
+    "Legal": 0,
+    "Operations": 12,
+    "Customer Support": 5
+}
+
+revenue_avg = {}
+
+for r in departments_sales:
     try:
-        last_name = name.split()[1]
-        lastnames.append(last_name)
-    except IndexError:
-        lastnames.append("Unknown")
-print(lastnames)
+      avg = departments_sales[r] / departments_employees[r]
+      revenue_avg[r] = avg
+    except ZeroDivisionError:
+      print(f"Error: {r} has no employees")
+
+    revenue_avg[r] = 0
+print(revenue_avg)
+
+
+
+
+
+
 
 
 
