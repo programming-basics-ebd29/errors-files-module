@@ -65,3 +65,60 @@ complex_data = [
 ]
 
 # Ваш код для завдань нижче:
+total=0
+for t in raw_transactions:
+    try:
+        int_t=float(t)
+        total=total+int_t
+    except ValueError:
+        print("Encountered invalid transaction")
+print(total)
+
+surnames=[]
+for client in clients_names:
+    try:
+        name, surname = client.split(" ")
+        surnames.append(surname)
+    except ValueError:
+        surnames.append("Unknown")
+print(surnames)
+
+avg_revenue = {}
+
+for department in departments_sales:
+    try:
+        avg = departments_sales[department]/departments_employees[department]
+        avg_revenue[department] = round(avg,2)
+    except ZeroDivisionError:
+        print(f"Department {department} doesn`t have employees")
+        avg_revenue[department] = 0
+print(avg_revenue)
+
+import json
+print(json.dumps(avg_revenue,  indent=4))
+
+roi_list = {}
+for company in ad_campaigns:
+    try:
+        roi=(company["revenue"]-company["cost"])/company["cost"]
+        roi_list[company["campaign"]] = roi
+    except ZeroDivisionError:
+        roi_list[company["campaign"]] = "Invalid"
+        print(f"{company['campaign']} has 0 cost")
+print(json.dumps(roi_list, indent=4))
+
+for client in complex_data:
+    try:
+        last_name = client["client"].split()[1]
+        client["last_name"]=last_name
+    except IndexError:
+        print(f"Client {client['client']} has no last name")
+        client["last_name"] = "Unknown"
+    try:
+        client["amount"]=float(client["amount"])
+    except ValueError:
+        print(f"Client{client['client']} has bad amount")
+        client["amount"] = 0
+    finally:
+        print(f"Опрацювання запису про клієнта {client["client"]} завершено")
+print(json.dumps(complex_data, indent=4))
