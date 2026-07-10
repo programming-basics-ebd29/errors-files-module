@@ -75,6 +75,18 @@ ad_campaigns = [
     {"campaign": "Google Ads", "revenue": 75000, "cost": 20000},
     {"campaign": "Partnership", "revenue": 5000, "cost": 0}
 ]
+roi_list = []
+for add in ad_campaigns:
+    revenue = add["revenue"]
+    cost = add["cost"]
+    try:
+        roi = (revenue-cost)/cost
+    except ZeroDivisionError:
+        roi = 0
+    roi_list.append({"campaign": add["campaign"], "roi": roi})
+    for r in roi_list:
+        print(f"{r["campaign"]}, {r["roi"]}")
+
 
 # Для Live Coding 3 та Guided Practice 3
 complex_data = [
