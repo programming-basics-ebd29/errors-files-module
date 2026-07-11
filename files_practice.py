@@ -4,7 +4,7 @@ from logging import exception
 
 # Ваш код для завдань нижче:
 
-## Live Coding 1 ###
+# Live Coding 1 ###
 
 with open('files/transactions.csv', 'r') as file:
     reader = list(csv.DictReader(file))
@@ -76,18 +76,34 @@ for file in files_to_check:
 
 try:
     with open('files/clients.csv', 'r') as file:
-        clients = csv.DictReader(file)
+        clients = list(csv.DictReader(file))
 except FileNotFoundError:
     print('Шо це за файл')
-
 try:
     with open('files/history.json', 'r') as file:
         history = json.load(file)
 except FileNotFoundError:
     print('Шо це за файл')
-
 bob=[]
-for client in clients:
-    for hist in history:
-        if client['client_id'] == hist['client_id']:
+
+for n in range(len(clients)):
+        client_id = clients[n]['client_id']
+        name = clients[n]['name']
+        try:
+            total_spent = float(history[n]['total_spent'])
+        except ValueError:
+            total_spent = 0
+        email=clients[n].get('email', f'{clients[n]["name"].split()[0]}.@example.com')
+        status=history[n]['status']
+        bib={
+            'id':client_id,
+            'name':name,
+            'total_spent':total_spent,
+            'email':email,
+        }
+        bob.append(bib)
+        bib = {}
+print(bob)
+with open('output files/grandcapstone.json','w') as file:
+    json.dump(bob,file,indent=4)
 
